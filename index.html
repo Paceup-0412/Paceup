@@ -2,620 +2,644 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090b09">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PACEUP — Run Your Way</title>
 <style>
 :root{
- --bg:#090b09;--panel:#141914;--panel2:#1d251b;
- --lime:#c5ff38;--white:#f5f7f2;--muted:#929b8d;
- --border:#293128;--red:#ff8278;
+  --bg:#090b0a;--panel:#131714;--panel2:#1a201b;
+  --lime:#b7ff35;--text:#f5f7f2;--muted:#929b90;
+  --border:#293128;--red:#ff6464;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:230px;padding:30px 20px;border-right:1px solid var(--border);flex-shrink:0}
-.logo{font-size:28px;font-weight:900;letter-spacing:2px}
-.logo span,.mobile-logo span{color:var(--lime)}
-.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin:7px 0 48px}
-.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:25px 10px 12px}
-.nav a{display:block;color:var(--muted);padding:13px 12px;border-radius:9px;text-decoration:none;margin:5px 0;font-size:14px;transition:.2s}
-.nav a:hover,.nav a.active{background:#20291b;color:var(--lime)}
-.sidebar-bottom{margin-top:65px;color:var(--muted);font-size:11px;line-height:1.8}
-main{width:100%;max-width:1450px;padding:30px 4%;margin:auto}
-.mobile-logo{display:none;font-size:23px;font-weight:900;margin-bottom:25px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
-.topbar small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
-.avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#10140b;display:grid;place-items:center;font-weight:900}
-.eyebrow{font-size:11px;color:var(--lime);letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:15px 0}
-h1 span{color:var(--lime)}
-h2{font-size:20px}
-.sub,.muted{color:var(--muted);line-height:1.65}
-.sub{font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
-.stat-label{font-size:11px;color:var(--muted);letter-spacing:1px}
-.stat-number{font-size:32px;font-weight:900;margin:13px 0 5px}
-.stat-number span{font-size:13px;color:var(--muted);font-weight:normal}
-.stat-note{font-size:11px;color:var(--lime)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:36px 0 15px;gap:12px}
-.section-head h2{margin:0}
-.section-head small{color:var(--muted);font-size:11px}
-.two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
-.goal-progress{height:10px;background:#30382c;border-radius:10px;overflow:hidden;margin:15px 0}
-.goal-fill{height:100%;width:0;background:var(--lime);border-radius:10px;transition:width .35s}
-.field{display:block;width:100%;padding:13px;margin:9px 0 17px;background:#1b211a;color:white;border:1px solid var(--border);border-radius:9px}
-.field:focus{outline:2px solid var(--lime);border-color:var(--lime)}
-.btn{background:var(--lime);color:#10140b;border:0;border-radius:9px;padding:13px 18px;font-weight:800;transition:.2s}
-.btn:hover{filter:brightness(.92);transform:translateY(-1px)}
-.btn.secondary{background:#293128;color:white}
-.btn.danger{background:#40201d;color:#ffaaa3}
-.btn.full{width:100%}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.workout{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}
-.workout:last-child{border:0}
-.workout-title{font-size:14px;font-weight:bold}
-.workout-info{font-size:11px;color:var(--muted);margin-top:6px}
-.pill{font-size:10px;color:var(--lime);background:#25301b;padding:7px 10px;border-radius:20px;white-space:nowrap}
-.timer-card{text-align:center;padding:35px 15px}
-.timer{font-size:clamp(54px,10vw,78px);font-weight:900;letter-spacing:2px;margin:18px 0}
-.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.status{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.5}
-.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.plan-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
-.plan-card.featured{border:2px solid var(--lime)}
-.price{font-size:34px;font-weight:900;margin:16px 0 5px}
-.price small{font-size:12px;color:var(--muted);font-weight:normal}
-.features{list-style:none;padding:0;margin:20px 0;line-height:2.1;font-size:13px;color:#d9dfd4}
-.features li:before{content:"✓";color:var(--lime);margin-right:9px}
-.toggle{display:flex;justify-content:center;gap:8px;margin:18px 0 24px}
-.toggle button{background:#20271f;color:var(--muted);border:1px solid var(--border);padding:10px 16px;border-radius:9px}
-.toggle button.active{background:var(--lime);color:#10140b;border-color:var(--lime);font-weight:bold}
-.history-item{padding:15px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
-.history-item:last-child{border:0}
-.history-delete{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:11px}
-.history-delete:hover{color:var(--red);border-color:var(--red)}
-.empty{font-size:13px;color:var(--muted);padding:15px 0}
-footer{text-align:center;color:#687164;font-size:11px;padding:35px 0}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
-.modal-backdrop.open{display:flex}
-.modal{width:100%;max-width:440px;background:var(--panel);border:1px solid #46513d;border-radius:18px;padding:25px;box-shadow:0 24px 80px #0009}
-.modal h2{margin:10px 0}
-.modal-summary{background:#20291b;border:1px solid #35442a;border-radius:12px;padding:17px;margin:18px 0;font-size:18px;font-weight:bold;color:var(--lime)}
-.modal-actions{display:flex;gap:10px;margin-top:20px}
+header{height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090b0af2;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1.5px}
+.logo span{color:var(--lime)}
+.header-right{display:flex;align-items:center;gap:14px}
+.profile-button{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:30px;padding:6px 13px 6px 6px;color:white}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-weight:900;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+main{max-width:1120px;margin:auto;padding:38px 22px 80px}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-2px;margin:9px 0}
+h2{font-size:21px;margin:0 0 18px}
+p{color:var(--muted);line-height:1.55}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.welcome p{margin:8px 0 0}
+.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:850;background:var(--lime);color:#10140c}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border);color:white}
+.btn.danger{background:#3a1c1c;color:#ffaaaa;border:1px solid #633333}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:25px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:21px}
+.stat-label{font-size:13px;color:var(--muted)}
+.stat-number{font-size:34px;font-weight:900;margin-top:12px;letter-spacing:-1px}
+.stat-number span{font-size:15px;color:var(--muted);font-weight:500}
+.section{margin-top:27px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}
+.goal-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin:14px 0 9px}
+.progress{height:10px;border-radius:20px;background:#293128;overflow:hidden}
+.progress div{height:100%;background:var(--lime);border-radius:20px;transition:width .3s}
+.goal-big{font-size:35px;font-weight:900;margin:12px 0 5px}
+.timer{text-align:center;padding:30px 15px}
+.timer-display{font-size:clamp(48px,9vw,76px);font-weight:950;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin:18px 0}
+.timer-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.timer-status{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1px}
+.run-list{display:flex;flex-direction:column;gap:10px}
+.run-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;background:var(--panel2);border-radius:11px}
+.run-item strong{display:block}
+.run-item small{color:var(--muted)}
+.run-item button{background:transparent;border:0;color:var(--red);font-size:12px}
+.empty{color:var(--muted);text-align:center;padding:20px}
+.profile-card{display:flex;align-items:center;gap:16px}
+.profile-card .avatar{width:62px;height:62px;font-size:22px}
+.profile-details{flex:1;min-width:0}
+.profile-details strong{font-size:18px}
+.tag{display:inline-block;background:#29351e;color:var(--lime);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;margin-top:6px}
+.challenge{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.challenge strong{font-size:23px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.plan{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:15px}
+.plan.featured{border-color:var(--lime)}
+.plan h3{margin:0 0 10px}
+.price{font-size:27px;font-weight:900;margin:12px 0}
+.plan p{font-size:13px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:19px;padding:24px;width:min(100%,480px);max-height:90vh;overflow:auto}
+.modal h2{margin-bottom:7px}
+.field{margin-top:15px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;background:#090d0a;color:white;border:1px solid var(--border);border-radius:9px;padding:12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--lime)}
+.modal-actions{display:flex;gap:9px;margin-top:22px}
 .modal-actions button{flex:1}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#20291b;border:1px solid #526b34;color:var(--lime);padding:14px 20px;border-radius:12px;font-size:13px;font-weight:bold;opacity:0;pointer-events:none;transition:.25s;z-index:1200;text-align:center;width:max-content;max-width:90%}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.error{color:var(--red)!important}
-.success{color:var(--lime)!important}
-@media(max-width:900px){
- .sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--lime);color:#10140c;padding:12px 18px;border-radius:10px;font-weight:800;display:none;z-index:20;box-shadow:0 8px 30px #0008}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media(max-width:720px){
+ header{padding:0 16px}
+ main{padding:28px 15px 60px}
+ .grid{grid-template-columns:1fr 1fr}
+ .two-col{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .welcome{align-items:flex-start;flex-direction:column}
+ .welcome .btn{width:100%}
 }
-@media(max-width:620px){
- .sidebar{display:none}.mobile-logo{display:block}
- main{padding:22px 15px}.topbar{margin-bottom:28px}
- .grid{gap:9px}.card{padding:15px}.stat-number{font-size:25px}
- .plan-grid{grid-template-columns:1fr}h1{font-size:39px}
- .modal-actions{flex-direction:column}
-}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.profile-button .profile-name{display:none}}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="sidebar">
- <div class="logo">PACE<span>UP</span></div>
- <div class="tag">RUN YOUR WAY.</div>
- <div class="nav-label">JOUW PACEUP</div>
- <nav class="nav">
-  <a class="active" href="#dashboard">◈ &nbsp; Dashboard</a>
-  <a href="#goals">◎ &nbsp; Mijn doelen</a>
-  <a href="#training">▤ &nbsp; Trainingsplan</a>
-  <a href="#run">▶ &nbsp; Start een run</a>
-  <a href="#history">↗ &nbsp; Mijn trainingen</a>
-  <a href="#subscriptions">◇ &nbsp; Abonnementen</a>
- </nav>
- <div class="sidebar-bottom">PACEUP<br>RUN YOUR WAY.<br><br>VERSION 4.0</div>
-</aside>
-
-<main id="dashboard">
- <div class="mobile-logo">PACE<span>UP</span></div>
- <div class="topbar">
-  <div><small>YOUR PERSONAL RUNNING SPACE</small><br><strong>Dashboard</strong></div>
-  <div class="avatar">P</div>
- </div>
-
- <section>
-  <div class="eyebrow">WELCOME TO PACEUP</div>
-  <h1>LET'S GET <span>MOVING.</span></h1>
-  <p class="sub">Elke kilometer telt. Elke stap brengt je verder.<br>Jouw tempo. Jouw doelen. Jouw vooruitgang.</p>
- </section>
-
- <div class="section-head"><h2>Jouw statistieken</h2><small>Op dit apparaat opgeslagen</small></div>
- <section class="grid">
-  <div class="card"><div class="stat-label">🏃 TRAININGEN</div><div class="stat-number" id="runs">0</div><div class="stat-note">Voltooide runs</div></div>
-  <div class="card"><div class="stat-label">📍 AFSTAND</div><div class="stat-number" id="distance">0.0 <span>km</span></div><div class="stat-note">Totaal gelopen</div></div>
-  <div class="card"><div class="stat-label">⏱️ LOOPTIJD</div><div class="stat-number" id="totalTime">0 <span>min</span></div><div class="stat-note">Totale looptijd</div></div>
-  <div class="card"><div class="stat-label">🎯 DEZE WEEK</div><div class="stat-number" id="weeklyRuns">0</div><div class="stat-note">Afgeronde trainingen</div></div>
- </section>
-
- <div class="section-head" id="goals"><h2>Mijn hardloopdoelen 🎯</h2><small>Jouw tempo, jouw vooruitgang</small></div>
- <section class="two-col">
-  <div class="card">
-   <div class="eyebrow">SET YOUR NEXT GOAL</div>
-   <h2>Wat wil jij bereiken?</h2>
-   <p class="sub">Kies een doel dat past bij jouw niveau.</p>
-   <label class="stat-label" for="goalType">TYPE DOEL</label>
-   <select class="field" id="goalType">
-    <option value="runs">Trainingen per week</option>
-    <option value="distance">Kilometers per week</option>
-   </select>
-   <label class="stat-label" for="goalTarget">JOUW WEEKDOEL</label>
-   <input class="field" id="goalTarget" type="number" min="1" max="7" step="1" value="3">
-   <button class="btn" id="saveGoal">DOEL OPSLAAN</button>
-   <p class="status" id="goalSaveStatus">Je kunt je doel altijd aanpassen.</p>
+<header>
+  <div class="logo">PACE<span>UP</span></div>
+  <div class="header-right">
+    <button class="profile-button" onclick="openProfile()">
+      <div class="avatar" id="headerAvatar">P</div>
+      <span class="profile-name" id="headerName">Mijn profiel</span>
+      <span>⌄</span>
+    </button>
   </div>
-  <div class="card">
-   <div class="eyebrow">YOUR WEEKLY PROGRESS</div>
-   <h2 id="goalDescription">3 trainingen per week</h2>
-   <div class="stat-number" id="goalProgress">0%</div>
-   <div class="goal-progress"><div class="goal-fill" id="goalBar"></div></div>
-   <p class="sub" id="goalMessage">Elke training brengt je dichterbij!</p>
-   <div class="stat-label" id="goalCurrent">0 van 3 trainingen</div>
-  </div>
- </section>
+</header>
 
- <div class="section-head" id="training"><h2>Jouw trainingsplan</h2><small>Voorbeeldschema voor beginners</small></div>
- <section class="card">
-  <div class="workout"><div><div class="workout-title">🏃 Rustige duurloop</div><div class="workout-info">20 minuten · Rustig tempo · Praattempo</div></div><span class="pill">BEGINNER</span></div>
-  <div class="workout"><div><div class="workout-title">⚡ Intervaltraining</div><div class="workout-info">15 minuten · Afwisselend rustig en vlot</div></div><span class="pill">TEMPO</span></div>
-  <div class="workout"><div><div class="workout-title">🌿 Hersteltraining</div><div class="workout-info">15 minuten · Wandelen of rustig joggen</div></div><span class="pill">HERSTEL</span></div>
-  <p class="status">Tip: neem rust tussen intensieve trainingen. Pas je schema aan jouw conditie aan.</p>
- </section>
+<main>
+  <section class="welcome">
+    <div>
+      <div class="eyebrow">RUN YOUR WAY.</div>
+      <h1>Let's get moving<span style="color:var(--lime)">.</span></h1>
+      <p id="welcomeText">Klaar om aan je doelen te werken?</p>
+    </div>
+    <button class="btn" onclick="openProfile()">✦ Mijn profiel instellen</button>
+  </section>
 
- <div class="section-head" id="run"><h2>Start jouw run</h2><small>PACEUP RUN TRACKER</small></div>
- <section class="card timer-card">
-  <div class="eyebrow">EVERY STEP COUNTS</div>
-  <div class="timer" id="timer">00:00</div>
-  <div class="actions">
-   <button class="btn" id="start">START RUN</button>
-   <button class="btn secondary" id="pause">PAUZE</button>
-   <button class="btn secondary" id="finish">STOP & OPSLAAN</button>
-   <button class="btn secondary" id="reset">RESET</button>
-  </div>
-  <p class="status" id="timerStatus">Klaar om te gaan? Druk op START RUN.</p>
-  <p class="status">Afstand vul je na je run zelf in. GPS is nog niet aangesloten.</p>
- </section>
+  <section class="grid">
+    <div class="card">
+      <div class="stat-label">TOTAAL AANTAL RUNS</div>
+      <div class="stat-number" id="totalRuns">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">TOTALE AFSTAND</div>
+      <div class="stat-number"><span id="totalDistance" style="font-size:34px;color:white;font-weight:900">0.0</span> <span>km</span></div>
+    </div>
+    <div class="card">
+      <div class="stat-label">GEMIDDELDE AFSTAND</div>
+      <div class="stat-number"><span id="averageDistance" style="font-size:34px;color:white;font-weight:900">0.0</span> <span>km</span></div>
+    </div>
+  </section>
 
- <div class="section-head" id="history"><h2>Mijn trainingen</h2><small>Jouw run-geschiedenis</small></div>
- <section class="card">
-  <div id="historyList"><div class="empty">Je hebt nog geen trainingen opgeslagen. Start je eerste run!</div></div>
- </section>
+  <section class="two-col">
+    <div class="card">
+      <div class="eyebrow">JOUW WEEK</div>
+      <h2 style="margin-top:8px">Weekdoel</h2>
+      <div class="goal-big" id="goalProgressText">0 / 3</div>
+      <div class="goal-line"><span id="goalDescription">Runs deze week</span><span id="goalPercent">0%</span></div>
+      <div class="progress"><div id="goalBar" style="width:0%"></div></div>
+      <p id="goalMessage">Elke run brengt je dichter bij je doel.</p>
+      <button class="btn secondary" onclick="openGoal()">Weekdoel aanpassen</button>
+    </div>
+    <div class="card">
+      <div class="eyebrow">JOUW PROFIEL</div>
+      <h2 style="margin-top:8px">Hardloopprofiel</h2>
+      <div class="profile-card">
+        <div class="avatar" id="mainAvatar">P</div>
+        <div class="profile-details">
+          <strong id="mainName">Runner</strong><br>
+          <span class="tag" id="levelTag">Beginner</span>
+        </div>
+      </div>
+      <div style="margin-top:20px;color:var(--muted);font-size:13px">JOUW UITDAGING</div>
+      <div class="challenge" style="margin-top:7px">
+        <strong id="challengeText">5 KM</strong>
+        <button class="btn secondary" onclick="openProfile()">Aanpassen</button>
+      </div>
+    </div>
+  </section>
 
- <div class="section-head" id="subscriptions"><h2>PACEUP Membership</h2><small>Choose your level</small></div>
- <div class="eyebrow" style="text-align:center">FIND YOUR PACE. REACH YOUR GOALS.</div>
- <div class="toggle">
-  <button class="active" id="monthly">Maandelijks</button>
-  <button id="yearly">Jaarlijks</button>
- </div>
- <section class="plan-grid">
-  <div class="plan-card">
-   <div class="eyebrow">GET STARTED</div><h2>FREE</h2>
-   <div class="price" id="freePrice">€0 <small>/ maand</small></div>
-   <p class="muted">Begin jouw hardloopreis.</p>
-   <ul class="features"><li>Basisdashboard</li><li>Hardlooptimer</li><li>Persoonlijke doelen</li><li>Basis trainingsschema</li></ul>
-   <button class="btn secondary full" disabled>HUIDIG BASISPLAN</button>
-  </div>
-  <div class="plan-card featured">
-   <div class="eyebrow">MOST POPULAR</div><h2>PLUS</h2>
-   <div class="price" id="plusPrice">€4,99 <small>/ maand</small></div>
-   <p class="muted">Meer inzicht in jouw progressie.</p>
-   <ul class="features"><li>Alles van Free</li><li>Persoonlijke trainingsschema's</li><li>Uitgebreide statistieken</li><li>Persoonlijke doelen</li><li>Voortgang en records</li></ul>
-   <button class="btn full" onclick="choosePlan('PLUS')">KIES PLUS</button>
-  </div>
-  <div class="plan-card">
-   <div class="eyebrow">UNLOCK YOUR POTENTIAL</div><h2>PRO</h2>
-   <div class="price" id="proPrice">€9,99 <small>/ maand</small></div>
-   <p class="muted">Voor de ambitieuze hardloper.</p>
-   <ul class="features"><li>Alles van Plus</li><li>Geavanceerde trainingsplannen</li><li>Prestatieanalyses</li><li>Extra trainingsfuncties</li><li>Coachingfuncties</li></ul>
-   <button class="btn full" onclick="choosePlan('PRO')">KIES PRO</button>
-  </div>
- </section>
- <p class="status" style="text-align:center">Abonnementen zijn voorbeelden. Betalingen en premiumtoegang zijn nog niet geactiveerd.</p>
- <footer>© 2026 PACEUP · RUN YOUR WAY.</footer>
+  <section class="section card timer">
+    <div class="eyebrow">YOUR NEXT RUN STARTS HERE</div>
+    <h2 style="margin-top:9px">Run tracker</h2>
+    <div class="timer-status" id="timerStatus">KLAAR OM TE STARTEN</div>
+    <div class="timer-display" id="timerDisplay">00:00:00</div>
+    <div class="timer-actions">
+      <button class="btn" id="startButton" onclick="startRun()">Start run</button>
+      <button class="btn secondary" id="pauseButton" onclick="pauseRun()" disabled>Pauze</button>
+      <button class="btn secondary" onclick="resetRun()">Reset</button>
+      <button class="btn secondary" onclick="finishRun()">Run opslaan</button>
+    </div>
+    <p>Start je timer, pauzeer wanneer je wilt en sla na afloop je afstand op.</p>
+  </section>
+
+  <section class="section card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div class="eyebrow">JOUW PRESTATIES</div>
+        <h2 style="margin-top:7px">Recente runs</h2>
+      </div>
+      <span class="tag" id="historyCount">0 runs</span>
+    </div>
+    <div class="run-list" id="historyList">
+      <div class="empty">Je eerste run wacht op je. 💚</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">PACEUP MEMBERSHIPS</div>
+    <h2 style="margin-top:8px">Kies jouw niveau</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>FREE</h3><div class="price">€0 <span style="font-size:13px;color:var(--muted)">/ maand</span></div>
+        <p>Begin met hardlopen en houd je voortgang bij.</p>
+        <span class="tag">Gratis starten</span>
+      </div>
+      <div class="plan featured">
+        <h3>PLUS</h3><div class="price">€4,99 <span style="font-size:13px;color:var(--muted)">/ maand</span></div>
+        <p>Meer inzicht en extra mogelijkheden voor je trainingen.</p>
+        <span class="tag">Populair</span>
+      </div>
+      <div class="plan">
+        <h3>PRO</h3><div class="price">€9,99 <span style="font-size:13px;color:var(--muted)">/ maand</span></div>
+        <p>Voor hardlopers die het maximale uit hun trainingen willen halen.</p>
+        <span class="tag">Voor fanatiekelingen</span>
+      </div>
+    </div>
+    <p style="font-size:12px">Abonnementen zijn momenteel een weergave. Betalingen en premium toegang zijn nog niet aangesloten.</p>
+  </section>
 </main>
+
+<footer>PACEUP © 2026 — RUN YOUR WAY.</footer>
+
+<!-- PROFIEL -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <div class="eyebrow">YOUR RUNNING IDENTITY</div>
+    <h2>Jouw profiel</h2>
+    <p>Maak PACEUP helemaal van jou.</p>
+    <div class="field">
+      <label for="profileName">Hoe heet je?</label>
+      <input id="profileName" maxlength="35" placeholder="Jouw naam">
+    </div>
+    <div class="field">
+      <label for="profilePhoto">Link naar profielfoto (optioneel)</label>
+      <input id="profilePhoto" type="url" placeholder="https://...">
+    </div>
+    <div class="field">
+      <label for="profileLevel">Wat is jouw hardloopniveau?</label>
+      <select id="profileLevel">
+        <option value="Beginner">Beginner</option>
+        <option value="Gemiddeld">Gemiddeld</option>
+        <option value="Gevorderd">Gevorderd</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="profileChallenge">Wat is jouw uitdaging?</label>
+      <select id="profileChallenge">
+        <option value="5 km">5 kilometer</option>
+        <option value="10 km">10 kilometer</option>
+        <option value="Halve marathon">Halve marathon (21,1 km)</option>
+        <option value="Marathon">Marathon (42,2 km)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('profileModal')">Annuleren</button>
+      <button class="btn" onclick="saveProfile()">Profiel opslaan</button>
+    </div>
+  </div>
 </div>
 
-<!-- DOEL BEVESTIGEN -->
-<div class="modal-backdrop" id="goalModal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
- <div class="modal">
-  <div class="eyebrow">CONFIRM YOUR GOAL</div>
-  <h2 id="goalModalTitle">Dit doel instellen?</h2>
-  <p class="sub">Controleer of dit het doel is dat je wilt behalen.</p>
-  <div class="modal-summary" id="goalModalSummary"></div>
-  <p class="sub">Je huidige doel wordt pas aangepast nadat je op bevestigen klikt.</p>
-  <div class="modal-actions">
-   <button class="btn secondary" id="cancelGoal">ANNULEREN</button>
-   <button class="btn" id="confirmGoal">BEVESTIGEN</button>
+<!-- WEEKDOEL -->
+<div class="modal-backdrop" id="goalModal">
+  <div class="modal">
+    <div class="eyebrow">SET YOUR TARGET</div>
+    <h2>Jouw weekdoel</h2>
+    <p>Kies wat je deze week wilt bereiken.</p>
+    <div class="field">
+      <label for="goalType">Waar wil je op doelen?</label>
+      <select id="goalType" onchange="updateGoalInput()">
+        <option value="runs">Aantal runs</option>
+        <option value="distance">Kilometers</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="goalTarget">Jouw doel</label>
+      <input id="goalTarget" type="number" min="1" max="7" step="1" value="3">
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('goalModal')">Annuleren</button>
+      <button class="btn" onclick="saveGoal()">Doel opslaan</button>
+    </div>
   </div>
- </div>
 </div>
 
 <!-- RUN OPSLAAN -->
-<div class="modal-backdrop" id="runModal" role="dialog" aria-modal="true" aria-labelledby="runModalTitle">
- <div class="modal">
-  <div class="eyebrow">SAVE YOUR RUN</div>
-  <h2 id="runModalTitle">Goed gelopen! 🏃</h2>
-  <p class="sub">Vul je afstand in om je training op te slaan.</p>
-  <div class="modal-summary" id="runTimeSummary">00:00</div>
-  <label class="stat-label" for="runDistance">AFSTAND IN KILOMETERS</label>
-  <input class="field" id="runDistance" type="number" min="0.1" max="300" step="0.1" placeholder="Bijvoorbeeld 3.5">
-  <p class="status" id="runError"></p>
-  <div class="modal-actions">
-   <button class="btn secondary" id="cancelRun">ANNULEREN</button>
-   <button class="btn" id="confirmRun">RUN OPSLAAN</button>
+<div class="modal-backdrop" id="runModal">
+  <div class="modal">
+    <div class="eyebrow">NICE WORK</div>
+    <h2>Run opslaan</h2>
+    <p>Hoeveel kilometer heb je gelopen?</p>
+    <div class="field">
+      <label for="runDistance">Afstand in kilometers</label>
+      <input id="runDistance" type="number" min="0.1" max="200" step="0.1" placeholder="Bijvoorbeeld 5.2">
+    </div>
+    <div class="field">
+      <label>Looptijd</label>
+      <div id="runDuration" style="font-size:22px;font-weight:900">00:00:00</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal('runModal')">Annuleren</button>
+      <button class="btn" onclick="confirmSaveRun()">Bevestig run</button>
+    </div>
   </div>
- </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-const KEY = "paceup_v4_data";
-const OLD_KEY = "paceup_v3_data";
+const KEY = "paceup_v5_data";
+const OLD_KEYS = ["paceup_v4_data","paceup_v3_data"];
 
-const defaultData = {runs:[],goalType:"runs",goalTarget:3};
+const defaults = {
+  profile:{name:"",photo:"",level:"Beginner",challenge:"5 km"},
+  goal:{type:"runs",target:3},
+  runs:[]
+};
+
 let data = loadData();
-let seconds = 0;
-let interval = null;
-let pendingGoal = null;
-let pendingRunSeconds = 0;
-let toastTimer = null;
+let elapsed = 0;
+let timerInterval = null;
+let running = false;
+let pendingDuration = 0;
 
 function loadData(){
- try{
-  let saved = localStorage.getItem(KEY);
-  if(!saved) saved = localStorage.getItem(OLD_KEY);
-  if(!saved) return {...defaultData,runs:[]};
-  const parsed = JSON.parse(saved);
-  return {
-   runs:Array.isArray(parsed.runs) ? parsed.runs.filter(r =>
-    r && Number.isFinite(Number(r.distance)) &&
-    Number.isFinite(Number(r.seconds)) && r.date
-   ).map(r=>({
-    date:r.date,
-    distance:Number(r.distance),
-    seconds:Number(r.seconds)
-   })) : [],
-   goalType:parsed.goalType==="distance" ? "distance" : "runs",
-   goalTarget:Number(parsed.goalTarget) || 3
-  };
- }catch(e){
-  return {...defaultData,runs:[]};
- }
+  try{
+    const current = localStorage.getItem(KEY);
+    if(current) return normalize(JSON.parse(current));
+
+    for(const oldKey of OLD_KEYS){
+      const old = localStorage.getItem(oldKey);
+      if(old){
+        const migrated = normalize(JSON.parse(old));
+        localStorage.setItem(KEY,JSON.stringify(migrated));
+        return migrated;
+      }
+    }
+  }catch(e){
+    console.warn("PACEUP data kon niet worden geladen",e);
+  }
+  return structuredClone(defaults);
+}
+
+function normalize(raw){
+  const result = {...structuredClone(defaults),...(raw||{})};
+  result.profile = {...defaults.profile,...(raw?.profile||{})};
+  result.goal = {...defaults.goal,...(raw?.goal||{})};
+  result.runs = Array.isArray(raw?.runs)?raw.runs:[];
+  return result;
 }
 
 function saveData(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(data));
-  return true;
- }catch(e){
-  showToast("Opslaan mislukt. Controleer je browseropslag.");
-  return false;
- }
+  try{
+    localStorage.setItem(KEY,JSON.stringify(data));
+    return true;
+  }catch(e){
+    showToast("Opslaan is niet gelukt. Controleer je browserinstellingen.");
+    return false;
+  }
 }
 
 function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2600);
 }
 
-function weekKey(date){
- const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
- const day=d.getUTCDay()||7;
- d.setUTCDate(d.getUTCDate()+4-day);
- const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
- const week=Math.ceil((((d-yearStart)/86400000)+1)/7);
- return d.getUTCFullYear()+"-W"+week;
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+function openProfile(){
+  document.getElementById("profileName").value=data.profile.name||"";
+  document.getElementById("profilePhoto").value=data.profile.photo||"";
+  document.getElementById("profileLevel").value=data.profile.level||"Beginner";
+  document.getElementById("profileChallenge").value=data.profile.challenge||"5 km";
+  openModal("profileModal");
 }
 
-function thisWeeksRuns(){
- const currentWeek=weekKey(new Date());
- return data.runs.filter(r=>weekKey(new Date(r.date))===currentWeek);
+function saveProfile(){
+  const name=document.getElementById("profileName").value.trim();
+  const photo=document.getElementById("profilePhoto").value.trim();
+  const level=document.getElementById("profileLevel").value;
+  const challenge=document.getElementById("profileChallenge").value;
+
+  if(!name){
+    showToast("Vul eerst je naam in.");
+    document.getElementById("profileName").focus();
+    return;
+  }
+  if(photo && !/^https?:\/\/\S+/i.test(photo)){
+    showToast("Vul een geldige foto-link in, of laat het veld leeg.");
+    return;
+  }
+
+  const previous={...data.profile};
+  data.profile={name,photo,level,challenge};
+  if(!saveData()){
+    data.profile=previous;
+    return;
+  }
+  closeModal("profileModal");
+  render();
+  showToast("Je profiel is opgeslagen! 💚");
 }
 
-function formatTime(s){
- s=Math.max(0,Math.floor(s));
- const hours=Math.floor(s/3600);
- const minutes=Math.floor((s%3600)/60);
- const secs=s%60;
- if(hours>0){
-  return String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+":"+String(secs).padStart(2,"0");
- }
- return String(minutes).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+function openGoal(){
+  document.getElementById("goalType").value=data.goal.type;
+  document.getElementById("goalTarget").value=data.goal.target;
+  updateGoalInput();
+  openModal("goalModal");
 }
 
-function updateDashboard(){
- const totalDistance=data.runs.reduce((sum,r)=>sum+r.distance,0);
- const totalSeconds=data.runs.reduce((sum,r)=>sum+r.seconds,0);
- const weekRuns=thisWeeksRuns();
- const weekDistance=weekRuns.reduce((sum,r)=>sum+r.distance,0);
-
- document.getElementById("runs").textContent=data.runs.length;
- document.getElementById("distance").innerHTML=totalDistance.toFixed(1)+' <span>km</span>';
- document.getElementById("totalTime").innerHTML=Math.round(totalSeconds/60)+' <span>min</span>';
- document.getElementById("weeklyRuns").textContent=weekRuns.length;
-
- const target=Number(data.goalTarget)||3;
- const isDistance=data.goalType==="distance";
- const current=isDistance?weekDistance:weekRuns.length;
- const percentage=Math.min(100,Math.round(current/target*100));
-
- document.getElementById("goalType").value=data.goalType;
- document.getElementById("goalTarget").value=target;
- document.getElementById("goalTarget").max=isDistance?200:7;
- document.getElementById("goalTarget").step=isDistance?"0.5":"1";
- document.getElementById("goalDescription").textContent=
-  isDistance?target+" km per week":target+" trainingen per week";
- document.getElementById("goalProgress").textContent=percentage+"%";
- document.getElementById("goalBar").style.width=percentage+"%";
- document.getElementById("goalCurrent").textContent=
-  isDistance?current.toFixed(1)+" van "+target+" km deze week":
-  weekRuns.length+" van "+target+" trainingen deze week";
-
- const remaining=isDistance?Math.max(0,target-current).toFixed(1)+" km":
-  Math.max(0,target-current)+" trainingen";
- document.getElementById("goalMessage").textContent=
-  percentage>=100?"DOEL BEREIKT! Fantastisch gedaan! 💚":
-  "Nog "+remaining+" te gaan. Jij kunt dit!";
-
- renderHistory();
+function updateGoalInput(){
+  const type=document.getElementById("goalType").value;
+  const input=document.getElementById("goalTarget");
+  if(type==="runs"){
+    input.min=1;input.max=7;input.step=1;
+  }else{
+    input.min=1;input.max=200;input.step=0.5;
+  }
 }
 
-function renderHistory(){
- const list=document.getElementById("historyList");
- if(!data.runs.length){
-  list.innerHTML='<div class="empty">Je hebt nog geen trainingen opgeslagen. Start je eerste run!</div>';
-  return;
- }
+function saveGoal(){
+  const type=document.getElementById("goalType").value;
+  const target=Number(document.getElementById("goalTarget").value);
+  if(!Number.isFinite(target)||target<1||target>(type==="runs"?7:200)||
+     (type==="runs"?!Number.isInteger(target):!Number.isInteger(target*2))){
+    showToast(type==="runs"?"Kies 1 tot en met 7 runs.":"Kies 1 tot en met 200 km, in stappen van 0,5.");
+    return;
+  }
+  if(!confirm("Weet je zeker dat je dit weekdoel wilt instellen?"))return;
 
- list.innerHTML=[...data.runs].map((r,index)=>({...r,index}))
-  .reverse().slice(0,20).map(r=>{
-   const date=new Date(r.date);
-   return '<div class="history-item">'+
-    '<div><strong>🏃 PACEUP Run</strong><br><span class="muted">'+
-    date.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+
-    '</span></div><div style="text-align:right"><strong>'+
-    r.distance.toFixed(1)+' km</strong><br><span class="muted">'+
-    formatTime(r.seconds)+'</span></div>'+
-    '<button class="history-delete" data-delete="'+r.index+'" aria-label="Verwijder deze training">VERWIJDER</button>'+
-    '</div>';
-  }).join("");
+  const previous={...data.goal};
+  data.goal={type,target};
+  if(!saveData()){data.goal=previous;return;}
+  closeModal("goalModal");
+  render();
+  showToast("Je nieuwe weekdoel staat ingesteld! 💚");
 }
 
-function openModal(id){
- document.getElementById(id).classList.add("open");
+function formatTime(seconds){
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor((seconds%3600)/60);
+  const s=seconds%60;
+  return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
 }
-function closeModal(id){
- document.getElementById(id).classList.remove("open");
-}
-
-function goalLabel(goal){
- if(goal.type==="runs"){
-  return goal.target+(goal.target===1?" training per week":" trainingen per week");
- }
- return goal.target+(goal.target===1?" kilometer per week":" kilometer per week");
-}
-
-function getGoalInput(){
- const type=document.getElementById("goalType").value;
- const raw=document.getElementById("goalTarget").value.trim();
- const target=Number(raw);
- const max=type==="runs"?7:200;
- const valid=raw!==""&&Number.isFinite(target)&&target>=1&&target<=max&&
-  (type==="distance"?Number.isInteger(target*2):Number.isInteger(target));
-
- if(!valid){
-  const status=document.getElementById("goalSaveStatus");
-  status.textContent=type==="runs"?
-   "Kies een heel aantal trainingen tussen 1 en 7 per week.":
-   "Kies een aantal kilometers tussen 1 en 200. Halve kilometers zijn toegestaan.";
-  status.className="status error";
-  document.getElementById("goalTarget").focus();
-  return null;
- }
- return {type,target};
-}
-
-document.getElementById("goalType").addEventListener("change",()=>{
- const type=document.getElementById("goalType").value;
- const input=document.getElementById("goalTarget");
- input.max=type==="runs"?7:200;
- input.step=type==="runs"?"1":"0.5";
- input.value=type==="runs"?3:10;
- document.getElementById("goalSaveStatus").textContent=
-  type==="runs"?"Kies hoeveel keer je per week wilt hardlopen.":"Kies hoeveel kilometer je per week wilt lopen.";
- document.getElementById("goalSaveStatus").className="status";
-});
-
-document.getElementById("saveGoal").addEventListener("click",()=>{
- const goal=getGoalInput();
- if(!goal)return;
- pendingGoal=goal;
- document.getElementById("goalModalSummary").textContent=goalLabel(goal);
- openModal("goalModal");
- document.getElementById("confirmGoal").focus();
-});
-
-document.getElementById("cancelGoal").addEventListener("click",()=>{
- pendingGoal=null;
- closeModal("goalModal");
- const status=document.getElementById("goalSaveStatus");
- status.textContent="Geen wijzigingen opgeslagen. Je kunt je doel aanpassen.";
- status.className="status";
-});
-
-document.getElementById("confirmGoal").addEventListener("click",()=>{
- if(!pendingGoal)return;
- const previous={goalType:data.goalType,goalTarget:data.goalTarget};
- data.goalType=pendingGoal.type;
- data.goalTarget=pendingGoal.target;
-
- if(!saveData()){
-  data.goalType=previous.goalType;
-  data.goalTarget=previous.goalTarget;
-  return;
- }
-
- pendingGoal=null;
- closeModal("goalModal");
- updateDashboard();
- const status=document.getElementById("goalSaveStatus");
- status.textContent="✓ Je doel is bevestigd en succesvol opgeslagen! 💚";
- status.className="status success";
- showToast("Je nieuwe doel is opgeslagen! 💚");
-});
 
 function updateTimer(){
- document.getElementById("timer").textContent=formatTime(seconds);
+  document.getElementById("timerDisplay").textContent=formatTime(elapsed);
 }
 
-function startTimer(){
- if(interval)return;
- interval=setInterval(()=>{
-  seconds++;
+function startRun(){
+  if(running)return;
+  running=true;
+  document.getElementById("timerStatus").textContent="JE BENT AAN HET LOPEN";
+  document.getElementById("startButton").disabled=true;
+  document.getElementById("pauseButton").disabled=false;
+  timerInterval=setInterval(()=>{
+    elapsed++;
+    updateTimer();
+  },1000);
+}
+
+function pauseRun(){
+  if(!running)return;
+  clearInterval(timerInterval);
+  timerInterval=null;
+  running=false;
+  document.getElementById("timerStatus").textContent="RUN GEPAUZEERD";
+  document.getElementById("startButton").disabled=false;
+  document.getElementById("startButton").textContent="Verder lopen";
+  document.getElementById("pauseButton").disabled=true;
+}
+
+function resetRun(){
+  if(elapsed>0&&!confirm("Weet je zeker dat je deze timer wilt resetten?"))return;
+  clearInterval(timerInterval);
+  timerInterval=null;
+  running=false;
+  elapsed=0;
   updateTimer();
- },1000);
- document.getElementById("timerStatus").textContent="Je bent onderweg. YOU GOT THIS!";
+  document.getElementById("timerStatus").textContent="KLAAR OM TE STARTEN";
+  document.getElementById("startButton").disabled=false;
+  document.getElementById("startButton").textContent="Start run";
+  document.getElementById("pauseButton").disabled=true;
 }
 
-document.getElementById("start").addEventListener("click",startTimer);
-
-document.getElementById("pause").addEventListener("click",()=>{
- if(!interval){
-  document.getElementById("timerStatus").textContent=
-   seconds>0?"Je run staat al stil. Druk op START RUN om verder te gaan.":"Start eerst een run.";
-  return;
- }
- clearInterval(interval);
- interval=null;
- document.getElementById("timerStatus").textContent="Run gepauzeerd. Druk op START RUN om te hervatten.";
-});
-
-document.getElementById("reset").addEventListener("click",()=>{
- if(seconds>0&&!confirm("Weet je zeker dat je deze run wilt resetten? Je tijd gaat verloren."))return;
- clearInterval(interval);
- interval=null;
- seconds=0;
- updateTimer();
- document.getElementById("timerStatus").textContent="Timer gereset. Klaar voor een nieuwe run!";
-});
-
-document.getElementById("finish").addEventListener("click",()=>{
- if(seconds===0){
-  document.getElementById("timerStatus").textContent="Start eerst een run!";
-  return;
- }
- clearInterval(interval);
- interval=null;
- pendingRunSeconds=seconds;
- document.getElementById("runTimeSummary").textContent="Jouw looptijd: "+formatTime(seconds);
- document.getElementById("runDistance").value="";
- document.getElementById("runError").textContent="";
- openModal("runModal");
- document.getElementById("runDistance").focus();
-});
-
-document.getElementById("cancelRun").addEventListener("click",()=>{
- closeModal("runModal");
- document.getElementById("timerStatus").textContent="Run nog niet opgeslagen. Je kunt verdergaan of opnieuw stoppen.";
-});
-
-document.getElementById("confirmRun").addEventListener("click",()=>{
- const input=document.getElementById("runDistance");
- const raw=input.value.trim();
- const km=Number(raw);
- const error=document.getElementById("runError");
-
- if(raw===""||!Number.isFinite(km)||km<=0||km>300){
-  error.textContent="Vul een afstand in tussen 0,1 en 300 kilometer.";
-  error.className="status error";
-  input.focus();
-  return;
- }
-
- const newRun={date:new Date().toISOString(),seconds:pendingRunSeconds,distance:km};
- data.runs.push(newRun);
-
- if(!saveData()){
-  data.runs.pop();
-  return;
- }
-
- seconds=0;
- pendingRunSeconds=0;
- updateTimer();
- updateDashboard();
- closeModal("runModal");
- document.getElementById("timerStatus").textContent="Run opgeslagen! Goed gedaan! 💚";
- showToast("Je run is opgeslagen. Lekker bezig!");
-});
-
-document.getElementById("historyList").addEventListener("click",(event)=>{
- const button=event.target.closest("[data-delete]");
- if(!button)return;
- const index=Number(button.dataset.delete);
- if(!Number.isInteger(index)||!data.runs[index])return;
- if(!confirm("Wil je deze training echt verwijderen?"))return;
-
- const removed=data.runs.splice(index,1)[0];
- if(!saveData()){
-  data.runs.splice(index,0,removed);
-  return;
- }
- updateDashboard();
- showToast("Training verwijderd.");
-});
-
-function choosePlan(plan){
- alert("Je hebt PACEUP "+plan+" gekozen! De betaalfunctie wordt binnenkort aangesloten. Er is nog niets afgeschreven.");
+function finishRun(){
+  if(running)pauseRun();
+  if(elapsed<=0){
+    showToast("Start eerst je timer voordat je een run opslaat.");
+    return;
+  }
+  pendingDuration=elapsed;
+  document.getElementById("runDuration").textContent=formatTime(pendingDuration);
+  document.getElementById("runDistance").value="";
+  openModal("runModal");
 }
 
-function setBilling(yearly){
- document.getElementById("monthly").classList.toggle("active",!yearly);
- document.getElementById("yearly").classList.toggle("active",yearly);
- document.getElementById("freePrice").innerHTML=yearly?'€0 <small>/ jaar</small>':'€0 <small>/ maand</small>';
- document.getElementById("plusPrice").innerHTML=yearly?'€54,99 <small>/ jaar</small>':'€4,99 <small>/ maand</small>';
- document.getElementById("proPrice").innerHTML=yearly?'€109,99 <small>/ jaar</small>':'€9,99 <small>/ maand</small>';
+function confirmSaveRun(){
+  const distance=Number(document.getElementById("runDistance").value);
+  if(!Number.isFinite(distance)||distance<0.1||distance>200){
+    showToast("Vul een afstand tussen 0,1 en 200 km in.");
+    return;
+  }
+  const run={
+    id:Date.now(),
+    distance:Number(distance.toFixed(2)),
+    duration:pendingDuration,
+    date:new Date().toISOString()
+  };
+  data.runs.unshift(run);
+  if(!saveData()){
+    data.runs.shift();
+    return;
+  }
+  closeModal("runModal");
+  resetRunWithoutConfirm();
+  render();
+  showToast("Run opgeslagen. Lekker bezig! 🔥");
 }
-document.getElementById("monthly").addEventListener("click",()=>setBilling(false));
-document.getElementById("yearly").addEventListener("click",()=>setBilling(true));
+
+function resetRunWithoutConfirm(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  running=false;
+  elapsed=0;
+  updateTimer();
+  document.getElementById("timerStatus").textContent="KLAAR OM TE STARTEN";
+  document.getElementById("startButton").disabled=false;
+  document.getElementById("startButton").textContent="Start run";
+  document.getElementById("pauseButton").disabled=true;
+}
+
+function deleteRun(id){
+  if(!confirm("Wil je deze run echt verwijderen?"))return;
+  const previous=data.runs;
+  data.runs=data.runs.filter(run=>run.id!==id);
+  if(!saveData()){
+    data.runs=previous;
+    return;
+  }
+  render();
+  showToast("Run verwijderd.");
+}
+
+function isThisWeek(dateString){
+  const date=new Date(dateString);
+  const now=new Date();
+  const start=new Date(now);
+  start.setHours(0,0,0,0);
+  const day=(start.getDay()+6)%7;
+  start.setDate(start.getDate()-day);
+  const end=new Date(start);
+  end.setDate(start.getDate()+7);
+  return date>=start&&date<end;
+}
+
+function getWeekRuns(){return data.runs.filter(run=>isThisWeek(run.date))}
+function getWeekProgress(){
+  const runs=getWeekRuns();
+  return data.goal.type==="runs"
+    ?runs.length
+    :runs.reduce((sum,run)=>sum+Number(run.distance||0),0);
+}
+
+function renderAvatar(elementId){
+  const el=document.getElementById(elementId);
+  const photo=data.profile.photo;
+  if(photo){
+    el.innerHTML="";
+    const img=document.createElement("img");
+    img.src=photo;
+    img.alt="Profielfoto";
+    img.onerror=()=>{el.textContent=(data.profile.name||"P").charAt(0).toUpperCase()};
+    el.appendChild(img);
+  }else{
+    el.textContent=(data.profile.name||"P").charAt(0).toUpperCase();
+  }
+}
+
+function render(){
+  const name=data.profile.name||"Runner";
+  document.getElementById("headerName").textContent=name;
+  document.getElementById("mainName").textContent=name;
+  document.getElementById("welcomeText").textContent=
+    data.profile.name?`Welkom terug, ${name}. Klaar voor je volgende run?`:"Klaar om aan je doelen te werken?";
+  document.getElementById("levelTag").textContent=data.profile.level;
+  document.getElementById("challengeText").textContent=data.profile.challenge.toUpperCase();
+  renderAvatar("headerAvatar");
+  renderAvatar("mainAvatar");
+
+  const runs=data.runs;
+  const total=runs.reduce((sum,run)=>sum+Number(run.distance||0),0);
+  document.getElementById("totalRuns").textContent=runs.length;
+  document.getElementById("totalDistance").textContent=total.toFixed(1);
+  document.getElementById("averageDistance").textContent=(runs.length?total/runs.length:0).toFixed(1);
+
+  const progress=getWeekProgress();
+  const target=Number(data.goal.target)||1;
+  const percentage=Math.min(100,Math.round(progress/target*100));
+  const formattedProgress=data.goal.type==="runs"?String(progress):progress.toFixed(1);
+  document.getElementById("goalProgressText").textContent=
+    `${formattedProgress} / ${target}${data.goal.type==="distance"?" km":""}`;
+  document.getElementById("goalDescription").textContent=
+    data.goal.type==="runs"?"Runs deze week":"Kilometers deze week";
+  document.getElementById("goalPercent").textContent=percentage+"%";
+  document.getElementById("goalBar").style.width=percentage+"%";
+  document.getElementById("goalMessage").textContent=
+    percentage>=100?"Weekdoel behaald! Wat een topprestatie! 🏆":
+    "Elke run brengt je dichter bij je doel.";
+
+  document.getElementById("historyCount").textContent=
+    runs.length+" "+(runs.length===1?"run":"runs");
+
+  const list=document.getElementById("historyList");
+  list.innerHTML="";
+  if(!runs.length){
+    list.innerHTML='<div class="empty">Je eerste run wacht op je. 💚</div>';
+  }else{
+    runs.slice(0,10).forEach(run=>{
+      const item=document.createElement("div");
+      item.className="run-item";
+      const info=document.createElement("div");
+      const strong=document.createElement("strong");
+      strong.textContent=Number(run.distance).toFixed(1)+" km";
+      const small=document.createElement("small");
+      const date=new Date(run.date);
+      small.textContent=date.toLocaleDateString("nl-NL")+" · "+formatTime(Number(run.duration)||0);
+      info.append(strong,small);
+      const remove=document.createElement("button");
+      remove.textContent="Verwijderen";
+      remove.onclick=()=>deleteRun(run.id);
+      item.append(info,remove);
+      list.appendChild(item);
+    });
+  }
+}
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  if(document.getElementById("goalModal").classList.contains("open")){
-   document.getElementById("cancelGoal").click();
+  if(event.key==="Escape"){
+    ["profileModal","goalModal","runModal"].forEach(closeModal);
   }
-  if(document.getElementById("runModal").classList.contains("open")){
-   document.getElementById("cancelRun").click();
-  }
- }
 });
 
-document.querySelectorAll(".nav a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.querySelectorAll(".nav a").forEach(a=>a.classList.remove("active"));
-  link.classList.add("active");
- });
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+  backdrop.addEventListener("click",event=>{
+    if(event.target===backdrop)backdrop.classList.remove("show");
+  });
 });
 
-updateDashboard();
+render();
 updateTimer();
 </script>
 </body>
