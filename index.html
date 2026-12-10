@@ -177,7 +177,31 @@ footer{text-align:center;color:#687164;font-size:11px;padding:35px 0}
       <span class="pill">HERSTEL</span>
     </div>
   </section>
+<section class="card">
+  <div class="eyebrow">SET YOUR NEXT GOAL</div>
+  <h2 style="margin-top:12px">Wat wil jij bereiken?</h2>
+  <p class="sub">Kies een haalbaar doel dat past bij jouw niveau.</p>
 
+  <label for="goalType" class="stat-label">TYPE DOEL</label>
+  <select id="goalType" style="display:block;width:100%;margin:10px 0 18px;padding:13px;background:#1b211a;color:white;border:1px solid #293128;border-radius:9px">
+    <option value="runs">Trainingen per week</option>
+    <option value="distance">Kilometers per week</option>
+  </select>
+
+  <label for="goalTarget" class="stat-label">JOUW DOEL</label>
+  <input id="goalTarget" type="number" min="1" max="50" value="3" style="display:block;width:100%;margin:10px 0 18px;padding:13px;background:#1b211a;color:white;border:1px solid #293128;border-radius:9px">
+
+  <button class="btn" id="saveGoal">DOEL INSTELLEN</button>
+
+  <div style="margin-top:25px">
+    <div class="stat-label" id="goalDescription">Jouw doel: 3 trainingen per week</div>
+    <div class="stat-number" id="goalProgress">0%</div>
+    <div style="height:9px;background:#30382c;border-radius:10px;overflow:hidden">
+      <div id="goalBar" style="height:9px;width:0%;background:#c5ff38;border-radius:10px"></div>
+    </div>
+    <p class="status" id="goalMessage">Elke training brengt je dichterbij!</p>
+  </div>
+</section>
   <div class="section-head" id="run">
     <h2>Start jouw run</h2><small>PACEUP RUN TRACKER</small>
   </div>
