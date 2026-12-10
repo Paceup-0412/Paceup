@@ -1,140 +1,231 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b09">
-  <title>PACEUP — Run your way</title>
-  <style>
-    :root {
-      --bg: #090b09;
-      --panel: #141814;
-      --lime: #c5ff38;
-      --muted: #92998e;
-      --white: #f5f7f2;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, sans-serif;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 7%;
-      border-bottom: 1px solid #252b24;
-    }
-    .logo { font-size: 25px; font-weight: 900; letter-spacing: 2px; }
-    .logo span { color: var(--lime); }
-    .tag { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
-    main { max-width: 1100px; margin: auto; padding: 55px 7%; }
-    .eyebrow { color: var(--lime); letter-spacing: 3px; font-size: 12px; font-weight: bold; }
-    h1 { font-size: clamp(42px, 8vw, 76px); line-height: .98; margin: 18px 0; }
-    h1 span { color: var(--lime); }
-    .intro { color: var(--muted); line-height: 1.7; max-width: 520px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 40px; }
-    .card { background: var(--panel); border: 1px solid #283027; border-radius: 18px; padding: 24px; }
-    .card h2 { font-size: 17px; margin-top: 0; }
-    .number { font-size: 38px; font-weight: bold; margin: 15px 0 5px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    button {
-      background: var(--lime); color: #10140b; border: 0;
-      border-radius: 10px; padding: 14px 20px; font-weight: 800;
-      cursor: pointer; font-size: 14px;
-    }
-    button:hover { filter: brightness(.9); }
-    .run-card { margin-top: 20px; text-align: center; padding: 35px 20px; }
-    #timer { font-size: clamp(48px, 10vw, 76px); font-weight: 900; margin: 20px 0; font-variant-numeric: tabular-nums; }
-    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .secondary { background: #293027; color: white; }
-    footer { text-align: center; color: #737b70; padding: 35px; font-size: 12px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b09">
+<title>PACEUP — Your Running Dashboard</title>
+<style>
+:root {
+  --bg:#090b09; --panel:#141914; --panel2:#1b211a;
+  --lime:#c5ff38; --white:#f5f7f2; --muted:#929b8d;
+  --border:#293128;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button{cursor:pointer;font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;padding:30px 20px;border-right:1px solid var(--border);flex-shrink:0}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
+.logo span{color:var(--lime)}
+.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:55px}
+.nav-label{color:var(--muted);font-size:10px;letter-spacing:2px;margin:25px 10px 12px}
+.nav a{display:block;color:var(--muted);padding:13px 12px;border-radius:9px;text-decoration:none;margin:5px 0;font-size:14px}
+.nav a.active,.nav a:hover{background:#20291b;color:var(--lime)}
+.sidebar-bottom{margin-top:70px;color:var(--muted);font-size:12px;line-height:1.7}
+main{width:100%;max-width:1450px;padding:32px 4%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.topbar small{color:var(--muted)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#10140b;display:grid;place-items:center;font-weight:900}
+.welcome{margin-bottom:30px}
+.eyebrow{font-size:11px;color:var(--lime);letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,47px);margin:12px 0}
+h1 span{color:var(--lime)}
+.sub{color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-number{font-size:32px;font-weight:900;margin:15px 0 6px}
+.stat-number span{font-size:14px;color:var(--muted);font-weight:normal}
+.stat-note{font-size:11px;color:var(--lime)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:35px 0 16px}
+.section-head h2{font-size:19px;margin:0}
+.section-head small{color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
+.chart{height:180px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding-top:20px}
+.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:9px;flex:1}
+.bar{width:100%;max-width:35px;background:#34402c;border-radius:7px 7px 2px 2px;min-height:5px}
+.bar.highlight{background:var(--lime)}
+.bar-day{font-size:10px;color:var(--muted)}
+.goal{display:flex;align-items:center;gap:20px}
+.circle{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) 0 65%,#30382c 65% 100%);flex-shrink:0}
+.circle-inner{width:82px;height:82px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px;font-weight:bold}
+.goal p{color:var(--muted);font-size:12px;line-height:1.6}
+.workout{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
+.workout:last-child{border:0}
+.workout-title{font-weight:bold;font-size:14px}
+.workout-info{color:var(--muted);font-size:11px;margin-top:6px}
+.pill{font-size:10px;color:var(--lime);background:#25301b;padding:7px 10px;border-radius:20px}
+.run-card{margin-top:17px;text-align:center;padding:30px}
+.timer{font-size:clamp(50px,9vw,75px);font-weight:900;letter-spacing:2px;margin:18px 0}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{background:var(--lime);color:#10140b;border:0;border-radius:9px;padding:13px 19px;font-weight:bold}
+.btn.secondary{background:#293128;color:white}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{color:var(--muted);font-size:12px;margin-top:17px}
+footer{text-align:center;color:#687164;font-size:11px;padding:35px 0}
+.mobile-brand{display:none}
+@media(max-width:850px){
+ .sidebar{width:190px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .layout{display:block}
+ .sidebar{display:none}
+ main{padding:22px 16px}
+ .mobile-brand{display:block;font-weight:900;font-size:22px;margin-bottom:25px}
+ .mobile-brand span{color:var(--lime)}
+ .grid{gap:9px}
+ .card{padding:16px}
+ .stat-number{font-size:25px}
+ .topbar{margin-bottom:25px}
+}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">PACE<span>UP</span></div>
-    <div class="tag">RUN YOUR WAY.</div>
-  </header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">PACE<span>UP</span></div>
+  <div class="tag">RUN YOUR WAY.</div>
+  <div class="nav-label">MENU</div>
+  <nav class="nav">
+    <a class="active" href="#dashboard">◈ &nbsp; Dashboard</a>
+    <a href="#training">▤ &nbsp; Trainingen</a>
+    <a href="#progress">↗ &nbsp; Mijn progressie</a>
+    <a href="#run">◉ &nbsp; Start een run</a>
+  </nav>
+  <div class="sidebar-bottom">PACEUP<br>RUN YOUR WAY.<br><br>Version 2.0</div>
+</aside>
 
-  <main>
-    <div class="eyebrow">YOUR RUNNING JOURNEY STARTS HERE</div>
-    <h1>MAKE EVERY<br>RUN <span>COUNT.</span></h1>
-    <p class="intro">Van je eerste kilometer tot je nieuwe persoonlijk record. Bouw aan je conditie, ontdek je progressie en loop op jouw tempo.</p>
+<main id="dashboard">
+  <div class="mobile-brand">PACE<span>UP</span></div>
+  <div class="topbar">
+    <div><small>JOUW PERSOONLIJKE RUNNING SPACE</small><br><strong>Dashboard</strong></div>
+    <div class="avatar">P</div>
+  </div>
 
-    <section class="grid">
-      <div class="card">
-        <h2>🏃 Jouw runs</h2>
-        <div class="number" id="runs">0</div>
-        <div class="muted">Voltooide trainingen</div>
-      </div>
-      <div class="card">
-        <h2>📍 Afstand</h2>
-        <div class="number" id="distance">0.0 km</div>
-        <div class="muted">Totale kilometers</div>
-      </div>
-      <div class="card">
-        <h2>🔥 Jouw doel</h2>
-        <div class="number">5 km</div>
-        <div class="muted">Elke stap brengt je dichterbij</div>
-      </div>
-    </section>
+  <section class="welcome">
+    <div class="eyebrow">WELCOME TO PACEUP</div>
+    <h1>LET'S GET <span>MOVING.</span></h1>
+    <p class="sub">Elke kilometer telt. Elke stap brengt je verder.<br>Vandaag is een mooie dag om te gaan hardlopen.</p>
+  </section>
 
-    <section class="card run-card">
-      <div class="eyebrow">PACEUP RUN TIMER</div>
-      <div id="timer">00:00</div>
-      <div class="actions">
-        <button id="start">START RUN</button>
-        <button id="stop" class="secondary">PAUZE</button>
-        <button id="reset" class="secondary">RESET</button>
-      </div>
-      <p class="muted" id="status">Klaar voor jouw volgende run?</p>
-    </section>
-  </main>
+  <section class="grid" id="progress">
+    <div class="card">
+      <div class="stat-label">🏃 TRAININGEN</div>
+      <div class="stat-number" id="runs">0</div>
+      <div class="stat-note">Jouw voltooide runs</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">📍 TOTALE AFSTAND</div>
+      <div class="stat-number" id="distance">0.0 <span>km</span></div>
+      <div class="stat-note">Kilometers gelopen</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">⏱️ LOOPTIJD</div>
+      <div class="stat-number" id="totalTime">0 <span>min</span></div>
+      <div class="stat-note">Totale geregistreerde tijd</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">🎯 WEEKDOEL</div>
+      <div class="stat-number">5 <span>km</span></div>
+      <div class="stat-note">Stel je eigen doelen!</div>
+    </div>
+  </section>
 
+  <div class="section-head">
+    <h2>Jouw activiteit</h2><small>Voorbeeldweek</small>
+  </div>
+  <section class="content-grid">
+    <div class="card">
+      <div class="stat-label">ACTIVITEIT DEZE WEEK</div>
+      <div class="chart">
+        <div class="bar-wrap"><div class="bar" style="height:25%"></div><span class="bar-day">MA</span></div>
+        <div class="bar-wrap"><div class="bar highlight" style="height:70%"></div><span class="bar-day">DI</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:38%"></div><span class="bar-day">WO</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:55%"></div><span class="bar-day">DO</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:18%"></div><span class="bar-day">VR</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:85%"></div><span class="bar-day">ZA</span></div>
+        <div class="bar-wrap"><div class="bar" style="height:10%"></div><span class="bar-day">ZO</span></div>
+      </div>
+      <p class="status">Voorbeeldweergave — echte trainingsdata komt later.</p>
+    </div>
+    <div class="card">
+      <div class="stat-label">JOUW VOLGENDE DOEL</div>
+      <div class="goal" style="margin-top:22px">
+        <div class="circle"><div class="circle-inner">65%</div></div>
+        <div><strong>5 kilometer</strong><p>Werk stap voor stap aan jouw volgende mijlpaal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-head" id="training">
+    <h2>Jouw trainingsplan</h2><small>Beginner</small>
+  </div>
+  <section class="card">
+    <div class="workout">
+      <div><div class="workout-title">🏃 Rustige duurloop</div><div class="workout-info">20 minuten · Rustig tempo</div></div>
+      <span class="pill">BEGINNER</span>
+    </div>
+    <div class="workout">
+      <div><div class="workout-title">⚡ Intervaltraining</div><div class="workout-info">15 minuten · Afwisselend tempo</div></div>
+      <span class="pill">ENERGIE</span>
+    </div>
+    <div class="workout">
+      <div><div class="workout-title">🌿 Hersteltraining</div><div class="workout-info">15 minuten · Rustig bewegen</div></div>
+      <span class="pill">HERSTEL</span>
+    </div>
+  </section>
+
+  <div class="section-head" id="run">
+    <h2>Start jouw run</h2><small>PACEUP RUN TRACKER</small>
+  </div>
+  <section class="card run-card">
+    <div class="eyebrow">EVERY STEP COUNTS</div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="actions">
+      <button class="btn" id="start">START RUN</button>
+      <button class="btn secondary" id="pause">PAUZE</button>
+      <button class="btn secondary" id="finish">STOP RUN</button>
+      <button class="btn secondary" id="reset">RESET</button>
+    </div>
+    <div class="status" id="status">Klaar om te gaan? Druk op START RUN.</div>
+    <p class="status">Let op: deze versie registreert tijd, nog geen GPS-afstand.</p>
+  </section>
   <footer>© 2026 PACEUP · RUN YOUR WAY.</footer>
+</main>
+</div>
 
-  <script>
-    let seconds = 0;
-    let interval = null;
-    let runs = 0;
-    let distance = 0;
-
-    const timer = document.getElementById("timer");
-    const statusText = document.getElementById("status");
-
-    function updateTimer() {
-      const mins = Math.floor(seconds / 60);
-      const secs = seconds % 60;
-      timer.textContent =
-        String(mins).padStart(2, "0") + ":" +
-        String(secs).padStart(2, "0");
-    }
-
-    document.getElementById("start").addEventListener("click", () => {
-      if (interval) return;
-      statusText.textContent = "Lekker bezig! Blijf doorgaan.";
-      interval = setInterval(() => {
-        seconds++;
-        updateTimer();
-      }, 1000);
-    });
-
-    document.getElementById("stop").addEventListener("click", () => {
-      clearInterval(interval);
-      interval = null;
-      statusText.textContent = "Even op adem komen.";
-    });
-
-    document.getElementById("reset").addEventListener("click", () => {
-      clearInterval(interval);
-      interval = null;
-      seconds = 0;
-      updateTimer();
-      statusText.textContent = "Klaar voor jouw volgende run?";
-    });
-  </script>
+<script>
+let seconds=0, interval=null, runs=0, distance=0, totalTime=0;
+const $=id=>document.getElementById(id);
+function updateTimer(){
+  $("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+function startRun(){
+  if(interval) return;
+  $("status").textContent="Je bent onderweg. YOU GOT THIS!";
+  interval=setInterval(()=>{seconds++;updateTimer()},1000);
+}
+$("start").addEventListener("click",startRun);
+$("pause").addEventListener("click",()=>{
+  clearInterval(interval);interval=null;
+  $("status").textContent="Run gepauzeerd. Neem even rust.";
+});
+$("reset").addEventListener("click",()=>{
+  clearInterval(interval);interval=null;seconds=0;updateTimer();
+  $("status").textContent="Timer gereset. Klaar voor een nieuwe run?";
+});
+$("finish").addEventListener("click",()=>{
+  if(seconds===0){$("status").textContent="Start eerst een run!";return;}
+  clearInterval(interval);interval=null;
+  runs++;totalTime+=seconds;
+  $("runs").textContent=runs;
+  $("totalTime").innerHTML=Math.floor(totalTime/60)+' <span>min</span>';
+  $("status").textContent="Run opgeslagen! Goed gedaan! 💚";
+  seconds=0;updateTimer();
+});
+</script>
 </body>
 </html>
