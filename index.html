@@ -2,84 +2,92 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b09">
-<title>PACEUP — Your Running Dashboard</title>
+<title>PACEUP — Run Your Way</title>
 <style>
 :root {
-  --bg:#090b09; --panel:#141914; --panel2:#1b211a;
-  --lime:#c5ff38; --white:#f5f7f2; --muted:#929b8d;
+  --bg:#090b09;--panel:#141914;--panel2:#1c231b;
+  --lime:#c5ff38;--white:#f5f7f2;--muted:#929b8d;
   --border:#293128;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-button{cursor:pointer;font:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:235px;padding:30px 20px;border-right:1px solid var(--border);flex-shrink:0}
-.logo{font-size:27px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
-.logo span{color:var(--lime)}
-.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:55px}
-.nav-label{color:var(--muted);font-size:10px;letter-spacing:2px;margin:25px 10px 12px}
+.sidebar{width:230px;padding:30px 20px;border-right:1px solid var(--border);flex-shrink:0}
+.logo{font-size:28px;font-weight:900;letter-spacing:2px}
+.logo span,.mobile-logo span{color:var(--lime)}
+.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin:7px 0 48px}
+.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:25px 10px 12px}
 .nav a{display:block;color:var(--muted);padding:13px 12px;border-radius:9px;text-decoration:none;margin:5px 0;font-size:14px}
-.nav a.active,.nav a:hover{background:#20291b;color:var(--lime)}
-.sidebar-bottom{margin-top:70px;color:var(--muted);font-size:12px;line-height:1.7}
-main{width:100%;max-width:1450px;padding:32px 4%;margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
-.topbar small{color:var(--muted)}
+.nav a:hover,.nav a.active{background:#20291b;color:var(--lime)}
+.sidebar-bottom{margin-top:65px;color:var(--muted);font-size:11px;line-height:1.8}
+main{width:100%;max-width:1450px;padding:30px 4%;margin:auto}
+.mobile-logo{display:none;font-size:23px;font-weight:900;margin-bottom:25px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
+.topbar small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
 .avatar{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#10140b;display:grid;place-items:center;font-weight:900}
-.welcome{margin-bottom:30px}
 .eyebrow{font-size:11px;color:var(--lime);letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(30px,5vw,47px);margin:12px 0}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:15px 0}
 h1 span{color:var(--lime)}
-.sub{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+h2{font-size:20px}
+.sub,.muted{color:var(--muted);line-height:1.65}
+.sub{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
-.stat-label{color:var(--muted);font-size:12px}
-.stat-number{font-size:32px;font-weight:900;margin:15px 0 6px}
-.stat-number span{font-size:14px;color:var(--muted);font-weight:normal}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:1px}
+.stat-number{font-size:32px;font-weight:900;margin:13px 0 5px}
+.stat-number span{font-size:13px;color:var(--muted);font-weight:normal}
 .stat-note{font-size:11px;color:var(--lime)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:35px 0 16px}
-.section-head h2{font-size:19px;margin:0}
-.section-head small{color:var(--muted)}
-.content-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}
-.chart{height:180px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding-top:20px}
-.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:9px;flex:1}
-.bar{width:100%;max-width:35px;background:#34402c;border-radius:7px 7px 2px 2px;min-height:5px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:36px 0 15px;gap:12px}
+.section-head h2{margin:0}
+.section-head small{color:var(--muted);font-size:11px}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
+.chart{height:160px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding-top:20px}
+.bar-wrap{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;flex:1}
+.bar{width:100%;max-width:35px;background:#34402c;border-radius:7px 7px 2px 2px;min-height:3px}
 .bar.highlight{background:var(--lime)}
 .bar-day{font-size:10px;color:var(--muted)}
-.goal{display:flex;align-items:center;gap:20px}
-.circle{width:105px;height:105px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) 0 65%,#30382c 65% 100%);flex-shrink:0}
-.circle-inner{width:82px;height:82px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px;font-weight:bold}
-.goal p{color:var(--muted);font-size:12px;line-height:1.6}
-.workout{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--border)}
-.workout:last-child{border:0}
-.workout-title{font-weight:bold;font-size:14px}
-.workout-info{color:var(--muted);font-size:11px;margin-top:6px}
-.pill{font-size:10px;color:var(--lime);background:#25301b;padding:7px 10px;border-radius:20px}
-.run-card{margin-top:17px;text-align:center;padding:30px}
-.timer{font-size:clamp(50px,9vw,75px);font-weight:900;letter-spacing:2px;margin:18px 0}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.btn{background:var(--lime);color:#10140b;border:0;border-radius:9px;padding:13px 19px;font-weight:bold}
+.goal-progress{height:9px;background:#30382c;border-radius:10px;overflow:hidden;margin:12px 0}
+.goal-fill{height:100%;width:0;background:var(--lime);transition:width .3s}
+.field{display:block;width:100%;padding:13px;margin:9px 0 17px;background:#1b211a;color:white;border:1px solid var(--border);border-radius:9px}
+.btn{background:var(--lime);color:#10140b;border:0;border-radius:9px;padding:13px 18px;font-weight:800}
+.btn:hover{filter:brightness(.92)}
 .btn.secondary{background:#293128;color:white}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.status{color:var(--muted);font-size:12px;margin-top:17px}
+.btn.full{width:100%}
+.workout{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}
+.workout:last-child{border:0}
+.workout-title{font-size:14px;font-weight:bold}
+.workout-info{font-size:11px;color:var(--muted);margin-top:6px}
+.pill{font-size:10px;color:var(--lime);background:#25301b;padding:7px 10px;border-radius:20px;white-space:nowrap}
+.timer-card{text-align:center;padding:30px 15px}
+.timer{font-size:clamp(54px,10vw,78px);font-weight:900;letter-spacing:2px;margin:18px 0}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.status{color:var(--muted);font-size:12px;margin-top:16px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:21px}
+.plan-card.featured{border:2px solid var(--lime)}
+.price{font-size:34px;font-weight:900;margin:16px 0 5px}
+.price small{font-size:12px;color:var(--muted);font-weight:normal}
+.features{list-style:none;padding:0;margin:20px 0;line-height:2.1;font-size:13px;color:#d9dfd4}
+.features li:before{content:"✓";color:var(--lime);margin-right:9px}
+.toggle{display:flex;justify-content:center;gap:8px;margin:18px 0 24px}
+.toggle button{background:#20271f;color:var(--muted);border:1px solid var(--border);padding:10px 16px;border-radius:9px}
+.toggle button.active{background:var(--lime);color:#10140b;border-color:var(--lime);font-weight:bold}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.history-item:last-child{border:0}
+.empty{font-size:13px;color:var(--muted);padding:15px 0}
 footer{text-align:center;color:#687164;font-size:11px;padding:35px 0}
-.mobile-brand{display:none}
-@media(max-width:850px){
- .sidebar{width:190px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .content-grid{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .layout{display:block}
- .sidebar{display:none}
- main{padding:22px 16px}
- .mobile-brand{display:block;font-weight:900;font-size:22px;margin-bottom:25px}
- .mobile-brand span{color:var(--lime)}
- .grid{gap:9px}
- .card{padding:16px}
- .stat-number{font-size:25px}
- .topbar{margin-bottom:25px}
+@media(max-width:900px){.sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:620px){
+ .sidebar{display:none}.mobile-logo{display:block}
+ main{padding:22px 15px}.topbar{margin-bottom:28px}
+ .grid{gap:9px}.card{padding:15px}.stat-number{font-size:25px}
+ .plan-grid{grid-template-columns:1fr}
+ h1{font-size:39px}
 }
 </style>
 </head>
@@ -88,168 +96,256 @@ footer{text-align:center;color:#687164;font-size:11px;padding:35px 0}
 <aside class="sidebar">
   <div class="logo">PACE<span>UP</span></div>
   <div class="tag">RUN YOUR WAY.</div>
-  <div class="nav-label">MENU</div>
+  <div class="nav-label">JOUW PACEUP</div>
   <nav class="nav">
     <a class="active" href="#dashboard">◈ &nbsp; Dashboard</a>
-    <a href="#training">▤ &nbsp; Trainingen</a>
-    <a href="#progress">↗ &nbsp; Mijn progressie</a>
-    <a href="#run">◉ &nbsp; Start een run</a>
+    <a href="#goals">◎ &nbsp; Mijn doelen</a>
+    <a href="#training">▤ &nbsp; Trainingsplan</a>
+    <a href="#run">▶ &nbsp; Start een run</a>
+    <a href="#history">↗ &nbsp; Mijn trainingen</a>
+    <a href="#subscriptions">◇ &nbsp; Abonnementen</a>
   </nav>
-  <div class="sidebar-bottom">PACEUP<br>RUN YOUR WAY.<br><br>Version 2.0</div>
+  <div class="sidebar-bottom">PACEUP<br>RUN YOUR WAY.<br><br>VERSION 3.0</div>
 </aside>
 
 <main id="dashboard">
-  <div class="mobile-brand">PACE<span>UP</span></div>
-  <div class="topbar">
-    <div><small>JOUW PERSOONLIJKE RUNNING SPACE</small><br><strong>Dashboard</strong></div>
-    <div class="avatar">P</div>
+<div class="mobile-logo">PACE<span>UP</span></div>
+<div class="topbar">
+  <div><small>YOUR PERSONAL RUNNING SPACE</small><br><strong>Dashboard</strong></div>
+  <div class="avatar">P</div>
+</div>
+
+<section>
+  <div class="eyebrow">WELCOME TO PACEUP</div>
+  <h1>LET'S GET <span>MOVING.</span></h1>
+  <p class="sub">Elke kilometer telt. Elke stap brengt je verder.<br>Jouw tempo. Jouw doelen. Jouw vooruitgang.</p>
+</section>
+
+<div class="section-head"><h2>Jouw statistieken</h2><small>Op dit apparaat opgeslagen</small></div>
+<section class="grid">
+  <div class="card"><div class="stat-label">🏃 TRAININGEN</div><div class="stat-number" id="runs">0</div><div class="stat-note">Voltooide runs</div></div>
+  <div class="card"><div class="stat-label">📍 AFSTAND</div><div class="stat-number" id="distance">0.0 <span>km</span></div><div class="stat-note">Totaal gelopen</div></div>
+  <div class="card"><div class="stat-label">⏱️ LOOPTIJD</div><div class="stat-number" id="totalTime">0 <span>min</span></div><div class="stat-note">Totale looptijd</div></div>
+  <div class="card"><div class="stat-label">🎯 DEZE WEEK</div><div class="stat-number" id="weeklyRuns">0</div><div class="stat-note">Afgeronde trainingen</div></div>
+</section>
+
+<div class="section-head" id="goals"><h2>Mijn hardloopdoelen 🎯</h2><small>Jouw tempo, jouw vooruitgang</small></div>
+<section class="two-col">
+  <div class="card">
+    <div class="eyebrow">SET YOUR NEXT GOAL</div>
+    <h2>Wat wil jij bereiken?</h2>
+    <p class="sub">Stel een doel in dat bij jouw niveau past.</p>
+    <label class="stat-label" for="goalType">TYPE DOEL</label>
+    <select class="field" id="goalType">
+      <option value="runs">Trainingen per week</option>
+      <option value="distance">Kilometers per week</option>
+    </select>
+    <label class="stat-label" for="goalTarget">JOUW WEEKDOEL</label>
+    <input class="field" id="goalTarget" type="number" min="1" max="100" value="3">
+    <button class="btn" id="saveGoal">DOEL OPSLAAN</button>
+    <p class="status" id="goalSaveStatus">Je kunt je doel altijd aanpassen.</p>
   </div>
-
-  <section class="welcome">
-    <div class="eyebrow">WELCOME TO PACEUP</div>
-    <h1>LET'S GET <span>MOVING.</span></h1>
-    <p class="sub">Elke kilometer telt. Elke stap brengt je verder.<br>Vandaag is een mooie dag om te gaan hardlopen.</p>
-  </section>
-
-  <section class="grid" id="progress">
-    <div class="card">
-      <div class="stat-label">🏃 TRAININGEN</div>
-      <div class="stat-number" id="runs">0</div>
-      <div class="stat-note">Jouw voltooide runs</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">📍 TOTALE AFSTAND</div>
-      <div class="stat-number" id="distance">0.0 <span>km</span></div>
-      <div class="stat-note">Kilometers gelopen</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">⏱️ LOOPTIJD</div>
-      <div class="stat-number" id="totalTime">0 <span>min</span></div>
-      <div class="stat-note">Totale geregistreerde tijd</div>
-    </div>
-    <div class="card">
-      <div class="stat-label">🎯 WEEKDOEL</div>
-      <div class="stat-number">5 <span>km</span></div>
-      <div class="stat-note">Stel je eigen doelen!</div>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <h2>Jouw activiteit</h2><small>Voorbeeldweek</small>
-  </div>
-  <section class="content-grid">
-    <div class="card">
-      <div class="stat-label">ACTIVITEIT DEZE WEEK</div>
-      <div class="chart">
-        <div class="bar-wrap"><div class="bar" style="height:25%"></div><span class="bar-day">MA</span></div>
-        <div class="bar-wrap"><div class="bar highlight" style="height:70%"></div><span class="bar-day">DI</span></div>
-        <div class="bar-wrap"><div class="bar" style="height:38%"></div><span class="bar-day">WO</span></div>
-        <div class="bar-wrap"><div class="bar" style="height:55%"></div><span class="bar-day">DO</span></div>
-        <div class="bar-wrap"><div class="bar" style="height:18%"></div><span class="bar-day">VR</span></div>
-        <div class="bar-wrap"><div class="bar" style="height:85%"></div><span class="bar-day">ZA</span></div>
-        <div class="bar-wrap"><div class="bar" style="height:10%"></div><span class="bar-day">ZO</span></div>
-      </div>
-      <p class="status">Voorbeeldweergave — echte trainingsdata komt later.</p>
-    </div>
-    <div class="card">
-      <div class="stat-label">JOUW VOLGENDE DOEL</div>
-      <div class="goal" style="margin-top:22px">
-        <div class="circle"><div class="circle-inner">65%</div></div>
-        <div><strong>5 kilometer</strong><p>Werk stap voor stap aan jouw volgende mijlpaal.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-head" id="training">
-    <h2>Jouw trainingsplan</h2><small>Beginner</small>
-  </div>
-  <section class="card">
-    <div class="workout">
-      <div><div class="workout-title">🏃 Rustige duurloop</div><div class="workout-info">20 minuten · Rustig tempo</div></div>
-      <span class="pill">BEGINNER</span>
-    </div>
-    <div class="workout">
-      <div><div class="workout-title">⚡ Intervaltraining</div><div class="workout-info">15 minuten · Afwisselend tempo</div></div>
-      <span class="pill">ENERGIE</span>
-    </div>
-    <div class="workout">
-      <div><div class="workout-title">🌿 Hersteltraining</div><div class="workout-info">15 minuten · Rustig bewegen</div></div>
-      <span class="pill">HERSTEL</span>
-    </div>
-  </section>
-<section class="card">
-  <div class="eyebrow">SET YOUR NEXT GOAL</div>
-  <h2 style="margin-top:12px">Wat wil jij bereiken?</h2>
-  <p class="sub">Kies een haalbaar doel dat past bij jouw niveau.</p>
-
-  <label for="goalType" class="stat-label">TYPE DOEL</label>
-  <select id="goalType" style="display:block;width:100%;margin:10px 0 18px;padding:13px;background:#1b211a;color:white;border:1px solid #293128;border-radius:9px">
-    <option value="runs">Trainingen per week</option>
-    <option value="distance">Kilometers per week</option>
-  </select>
-
-  <label for="goalTarget" class="stat-label">JOUW DOEL</label>
-  <input id="goalTarget" type="number" min="1" max="50" value="3" style="display:block;width:100%;margin:10px 0 18px;padding:13px;background:#1b211a;color:white;border:1px solid #293128;border-radius:9px">
-
-  <button class="btn" id="saveGoal">DOEL INSTELLEN</button>
-
-  <div style="margin-top:25px">
-    <div class="stat-label" id="goalDescription">Jouw doel: 3 trainingen per week</div>
+  <div class="card">
+    <div class="eyebrow">YOUR WEEKLY PROGRESS</div>
+    <h2 id="goalDescription">3 trainingen per week</h2>
     <div class="stat-number" id="goalProgress">0%</div>
-    <div style="height:9px;background:#30382c;border-radius:10px;overflow:hidden">
-      <div id="goalBar" style="height:9px;width:0%;background:#c5ff38;border-radius:10px"></div>
-    </div>
-    <p class="status" id="goalMessage">Elke training brengt je dichterbij!</p>
+    <div class="goal-progress"><div class="goal-fill" id="goalBar"></div></div>
+    <p class="sub" id="goalMessage">Elke training brengt je dichterbij!</p>
+    <div class="stat-label" id="goalCurrent">0 van 3 trainingen</div>
   </div>
 </section>
-  <div class="section-head" id="run">
-    <h2>Start jouw run</h2><small>PACEUP RUN TRACKER</small>
+
+<div class="section-head" id="training"><h2>Jouw trainingsplan</h2><small>Voorbeeldschema voor beginners</small></div>
+<section class="card">
+  <div class="workout"><div><div class="workout-title">🏃 Rustige duurloop</div><div class="workout-info">20 minuten · Rustig tempo · Praattempo</div></div><span class="pill">BEGINNER</span></div>
+  <div class="workout"><div><div class="workout-title">⚡ Intervaltraining</div><div class="workout-info">15 minuten · Afwisselend rustig en vlot</div></div><span class="pill">TEMPO</span></div>
+  <div class="workout"><div><div class="workout-title">🌿 Hersteltraining</div><div class="workout-info">15 minuten · Wandelen of rustig joggen</div></div><span class="pill">HERSTEL</span></div>
+  <p class="status">Tip: neem rust tussen intensieve trainingen. Pas je schema aan jouw conditie aan.</p>
+</section>
+
+<div class="section-head" id="run"><h2>Start jouw run</h2><small>PACEUP RUN TRACKER</small></div>
+<section class="card timer-card">
+  <div class="eyebrow">EVERY STEP COUNTS</div>
+  <div class="timer" id="timer">00:00</div>
+  <div class="actions">
+    <button class="btn" id="start">START RUN</button>
+    <button class="btn secondary" id="pause">PAUZE</button>
+    <button class="btn secondary" id="finish">STOP & OPSLAAN</button>
+    <button class="btn secondary" id="reset">RESET</button>
   </div>
-  <section class="card run-card">
-    <div class="eyebrow">EVERY STEP COUNTS</div>
-    <div class="timer" id="timer">00:00</div>
-    <div class="actions">
-      <button class="btn" id="start">START RUN</button>
-      <button class="btn secondary" id="pause">PAUZE</button>
-      <button class="btn secondary" id="finish">STOP RUN</button>
-      <button class="btn secondary" id="reset">RESET</button>
-    </div>
-    <div class="status" id="status">Klaar om te gaan? Druk op START RUN.</div>
-    <p class="status">Let op: deze versie registreert tijd, nog geen GPS-afstand.</p>
-  </section>
-  <footer>© 2026 PACEUP · RUN YOUR WAY.</footer>
+  <p class="status" id="timerStatus">Klaar om te gaan? Druk op START RUN.</p>
+  <p class="status">Na je run kun je de gelopen afstand handmatig invullen. GPS is nog niet aangesloten.</p>
+</section>
+
+<div class="section-head" id="history"><h2>Mijn trainingen</h2><small>Jouw run-geschiedenis</small></div>
+<section class="card">
+  <div id="historyList"><div class="empty">Je hebt nog geen trainingen opgeslagen. Start je eerste run!</div></div>
+</section>
+
+<div class="section-head" id="subscriptions"><h2>PACEUP Membership</h2><small>Choose your level</small></div>
+<div class="eyebrow" style="text-align:center">FIND YOUR PACE. REACH YOUR GOALS.</div>
+<div class="toggle">
+  <button class="active" id="monthly">Maandelijks</button>
+  <button id="yearly">Jaarlijks</button>
+</div>
+<section class="plan-grid">
+  <div class="plan-card">
+    <div class="eyebrow">GET STARTED</div><h2>FREE</h2>
+    <div class="price" id="freePrice">€0 <small>/ maand</small></div>
+    <p class="muted">Begin jouw hardloopreis.</p>
+    <ul class="features"><li>Basisdashboard</li><li>Hardlooptimer</li><li>Persoonlijke doelen</li><li>Basis trainingsschema</li></ul>
+    <button class="btn secondary full" disabled>HUIDIG BASISPLAN</button>
+  </div>
+  <div class="plan-card featured">
+    <div class="eyebrow">MOST POPULAR</div><h2>PLUS</h2>
+    <div class="price" id="plusPrice">€4,99 <small>/ maand</small></div>
+    <p class="muted">Meer inzicht in jouw progressie.</p>
+    <ul class="features"><li>Alles van Free</li><li>Persoonlijke trainingsschema's</li><li>Uitgebreide statistieken</li><li>Persoonlijke doelen</li><li>Voortgang en records</li></ul>
+    <button class="btn full" onclick="choosePlan('PLUS')">KIES PLUS</button>
+  </div>
+  <div class="plan-card">
+    <div class="eyebrow">UNLOCK YOUR POTENTIAL</div><h2>PRO</h2>
+    <div class="price" id="proPrice">€9,99 <small>/ maand</small></div>
+    <p class="muted">Voor de ambitieuze hardloper.</p>
+    <ul class="features"><li>Alles van Plus</li><li>Geavanceerde trainingsplannen</li><li>Prestatieanalyses</li><li>Extra trainingsfuncties</li><li>Coachingfuncties</li></ul>
+    <button class="btn full" onclick="choosePlan('PRO')">KIES PRO</button>
+  </div>
+</section>
+<p class="status" style="text-align:center">Abonnementen zijn momenteel voorbeelden. Betalingen en premiumtoegang zijn nog niet geactiveerd.</p>
+
+<footer>© 2026 PACEUP · RUN YOUR WAY.</footer>
 </main>
 </div>
 
 <script>
-let seconds=0, interval=null, runs=0, distance=0, totalTime=0;
-const $=id=>document.getElementById(id);
+const KEY = "paceup_v3_data";
+const defaultData = {runs:[],goalType:"runs",goalTarget:3};
+let data;
+try {
+  data = JSON.parse(localStorage.getItem(KEY)) || defaultData;
+} catch(e) {
+  data = defaultData;
+}
+let seconds = 0;
+let interval = null;
+
+function saveData(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+function weekKey(date){
+  const d = new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate()+4-day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  const week = Math.ceil((((d-yearStart)/86400000)+1)/7);
+  return d.getUTCFullYear()+"-W"+week;
+}
+function thisWeeksRuns(){
+  const currentWeek = weekKey(new Date());
+  return data.runs.filter(r=>weekKey(new Date(r.date))===currentWeek);
+}
+function formatTime(s){
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function updateDashboard(){
+  const totalDistance = data.runs.reduce((sum,r)=>sum+r.distance,0);
+  const totalSeconds = data.runs.reduce((sum,r)=>sum+r.seconds,0);
+  const weekRuns = thisWeeksRuns();
+  const weekDistance = weekRuns.reduce((sum,r)=>sum+r.distance,0);
+  document.getElementById("runs").textContent=data.runs.length;
+  document.getElementById("distance").innerHTML=totalDistance.toFixed(1)+' <span>km</span>';
+  document.getElementById("totalTime").innerHTML=Math.round(totalSeconds/60)+' <span>min</span>';
+  document.getElementById("weeklyRuns").textContent=weekRuns.length;
+
+  const target = Number(data.goalTarget)||1;
+  const isDistance = data.goalType==="distance";
+  const current = isDistance ? weekDistance : weekRuns.length;
+  const percentage = Math.min(100,Math.round(current/target*100));
+  document.getElementById("goalType").value=data.goalType;
+  document.getElementById("goalTarget").value=target;
+  document.getElementById("goalDescription").textContent=
+    isDistance ? target+" km per week" : target+" trainingen per week";
+  document.getElementById("goalProgress").textContent=percentage+"%";
+  document.getElementById("goalBar").style.width=percentage+"%";
+  document.getElementById("goalCurrent").textContent=
+    isDistance ? current.toFixed(1)+" van "+target+" km deze week"
+               : weekRuns.length+" van "+target+" trainingen deze week";
+  document.getElementById("goalMessage").textContent=
+    percentage>=100 ? "DOEL BEREIKT! Fantastisch gedaan! 💚"
+    : "Nog "+(isDistance ? Math.max(0,target-current).toFixed(1)+" km" : Math.max(0,target-current)+" trainingen")+" te gaan. Jij kunt dit!";
+  renderHistory();
+}
+function renderHistory(){
+  const list=document.getElementById("historyList");
+  if(!data.runs.length){
+    list.innerHTML='<div class="empty">Je hebt nog geen trainingen opgeslagen. Start je eerste run!</div>';
+    return;
+  }
+  list.innerHTML=[...data.runs].reverse().slice(0,12).map(r=>
+    '<div class="history-item"><div><strong>🏃 PACEUP Run</strong><br><span class="muted">'+new Date(r.date).toLocaleDateString("nl-NL")+'</span></div><div style="text-align:right"><strong>'+r.distance.toFixed(1)+' km</strong><br><span class="muted">'+formatTime(r.seconds)+'</span></div></div>'
+  ).join("");
+}
+document.getElementById("saveGoal").addEventListener("click",()=>{
+  const target=Number(document.getElementById("goalTarget").value);
+  if(!Number.isInteger(target)||target<1||target>100){
+    alert("Kies een heel getal tussen 1 en 100.");return;
+  }
+  data.goalType=document.getElementById("goalType").value;
+  data.goalTarget=target;
+  saveData();
+  updateDashboard();
+  document.getElementById("goalSaveStatus").textContent="Je doel is opgeslagen! 💚";
+});
 function updateTimer(){
-  $("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+  document.getElementById("timer").textContent=formatTime(seconds);
 }
-function startRun(){
+document.getElementById("start").addEventListener("click",()=>{
   if(interval) return;
-  $("status").textContent="Je bent onderweg. YOU GOT THIS!";
   interval=setInterval(()=>{seconds++;updateTimer()},1000);
-}
-$("start").addEventListener("click",startRun);
-$("pause").addEventListener("click",()=>{
-  clearInterval(interval);interval=null;
-  $("status").textContent="Run gepauzeerd. Neem even rust.";
+  document.getElementById("timerStatus").textContent="Je bent onderweg. YOU GOT THIS!";
 });
-$("reset").addEventListener("click",()=>{
+document.getElementById("pause").addEventListener("click",()=>{
+  clearInterval(interval);interval=null;
+  document.getElementById("timerStatus").textContent="Run gepauzeerd. Neem even rust.";
+});
+document.getElementById("reset").addEventListener("click",()=>{
   clearInterval(interval);interval=null;seconds=0;updateTimer();
-  $("status").textContent="Timer gereset. Klaar voor een nieuwe run?";
+  document.getElementById("timerStatus").textContent="Timer gereset.";
 });
-$("finish").addEventListener("click",()=>{
-  if(seconds===0){$("status").textContent="Start eerst een run!";return;}
+document.getElementById("finish").addEventListener("click",()=>{
   clearInterval(interval);interval=null;
-  runs++;totalTime+=seconds;
-  $("runs").textContent=runs;
-  $("totalTime").innerHTML=Math.floor(totalTime/60)+' <span>min</span>';
-  $("status").textContent="Run opgeslagen! Goed gedaan! 💚";
-  seconds=0;updateTimer();
+  if(seconds===0){
+    document.getElementById("timerStatus").textContent="Start eerst een run!";
+    return;
+  }
+  const answer=prompt("Hoeveel kilometer heb je gelopen? Vul bijvoorbeeld 3.5 in.");
+  if(answer===null){
+    document.getElementById("timerStatus").textContent="Run niet opgeslagen. Je kunt opnieuw stoppen wanneer je wilt.";
+    return;
+  }
+  const km=Number(answer.replace(",","."));
+  if(!Number.isFinite(km)||km<0||km>300){
+    document.getElementById("timerStatus").textContent="Ongeldige afstand. Probeer opnieuw.";
+    return;
+  }
+  data.runs.push({date:new Date().toISOString(),seconds,distance:km});
+  saveData();
+  seconds=0;updateTimer();updateDashboard();
+  document.getElementById("timerStatus").textContent="Run opgeslagen! Goed gedaan! 💚";
 });
+function choosePlan(plan){
+  alert("Je hebt PACEUP "+plan+" gekozen! De betaalfunctie wordt binnenkort aangesloten. Er is nog niets afgeschreven.");
+}
+function setBilling(yearly){
+  document.getElementById("monthly").classList.toggle("active",!yearly);
+  document.getElementById("yearly").classList.toggle("active",yearly);
+  document.getElementById("freePrice").innerHTML='€0 <small>/ jaar</small>';
+  document.getElementById("plusPrice").innerHTML=yearly?'€54,99 <small>/ jaar</small>':'€4,99 <small>/ maand</small>';
+  document.getElementById("proPrice").innerHTML=yearly?'€109,99 <small>/ jaar</small>':'€9,99 <small>/ maand</small>';
+}
+document.getElementById("monthly").addEventListener("click",()=>setBilling(false));
+document.getElementById("yearly").addEventListener("click",()=>setBilling(true));
+updateDashboard();
 </script>
 </body>
 </html>
