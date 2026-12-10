@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b09">
+  <title>PACEUP — Run your way</title>
+  <style>
+    :root {
+      --bg: #090b09;
+      --panel: #141814;
+      --lime: #c5ff38;
+      --muted: #92998e;
+      --white: #f5f7f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      border-bottom: 1px solid #252b24;
+    }
+    .logo { font-size: 25px; font-weight: 900; letter-spacing: 2px; }
+    .logo span { color: var(--lime); }
+    .tag { color: var(--muted); font-size: 12px; letter-spacing: 2px; }
+    main { max-width: 1100px; margin: auto; padding: 55px 7%; }
+    .eyebrow { color: var(--lime); letter-spacing: 3px; font-size: 12px; font-weight: bold; }
+    h1 { font-size: clamp(42px, 8vw, 76px); line-height: .98; margin: 18px 0; }
+    h1 span { color: var(--lime); }
+    .intro { color: var(--muted); line-height: 1.7; max-width: 520px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 40px; }
+    .card { background: var(--panel); border: 1px solid #283027; border-radius: 18px; padding: 24px; }
+    .card h2 { font-size: 17px; margin-top: 0; }
+    .number { font-size: 38px; font-weight: bold; margin: 15px 0 5px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    button {
+      background: var(--lime); color: #10140b; border: 0;
+      border-radius: 10px; padding: 14px 20px; font-weight: 800;
+      cursor: pointer; font-size: 14px;
+    }
+    button:hover { filter: brightness(.9); }
+    .run-card { margin-top: 20px; text-align: center; padding: 35px 20px; }
+    #timer { font-size: clamp(48px, 10vw, 76px); font-weight: 900; margin: 20px 0; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .secondary { background: #293027; color: white; }
+    footer { text-align: center; color: #737b70; padding: 35px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PACE<span>UP</span></div>
+    <div class="tag">RUN YOUR WAY.</div>
+  </header>
+
+  <main>
+    <div class="eyebrow">YOUR RUNNING JOURNEY STARTS HERE</div>
+    <h1>MAKE EVERY<br>RUN <span>COUNT.</span></h1>
+    <p class="intro">Van je eerste kilometer tot je nieuwe persoonlijk record. Bouw aan je conditie, ontdek je progressie en loop op jouw tempo.</p>
+
+    <section class="grid">
+      <div class="card">
+        <h2>🏃 Jouw runs</h2>
+        <div class="number" id="runs">0</div>
+        <div class="muted">Voltooide trainingen</div>
+      </div>
+      <div class="card">
+        <h2>📍 Afstand</h2>
+        <div class="number" id="distance">0.0 km</div>
+        <div class="muted">Totale kilometers</div>
+      </div>
+      <div class="card">
+        <h2>🔥 Jouw doel</h2>
+        <div class="number">5 km</div>
+        <div class="muted">Elke stap brengt je dichterbij</div>
+      </div>
+    </section>
+
+    <section class="card run-card">
+      <div class="eyebrow">PACEUP RUN TIMER</div>
+      <div id="timer">00:00</div>
+      <div class="actions">
+        <button id="start">START RUN</button>
+        <button id="stop" class="secondary">PAUZE</button>
+        <button id="reset" class="secondary">RESET</button>
+      </div>
+      <p class="muted" id="status">Klaar voor jouw volgende run?</p>
+    </section>
+  </main>
+
+  <footer>© 2026 PACEUP · RUN YOUR WAY.</footer>
+
+  <script>
+    let seconds = 0;
+    let interval = null;
+    let runs = 0;
+    let distance = 0;
+
+    const timer = document.getElementById("timer");
+    const statusText = document.getElementById("status");
+
+    function updateTimer() {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      timer.textContent =
+        String(mins).padStart(2, "0") + ":" +
+        String(secs).padStart(2, "0");
+    }
+
+    document.getElementById("start").addEventListener("click", () => {
+      if (interval) return;
+      statusText.textContent = "Lekker bezig! Blijf doorgaan.";
+      interval = setInterval(() => {
+        seconds++;
+        updateTimer();
+      }, 1000);
+    });
+
+    document.getElementById("stop").addEventListener("click", () => {
+      clearInterval(interval);
+      interval = null;
+      statusText.textContent = "Even op adem komen.";
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      clearInterval(interval);
+      interval = null;
+      seconds = 0;
+      updateTimer();
+      statusText.textContent = "Klaar voor jouw volgende run?";
+    });
+  </script>
+</body>
+</html>
