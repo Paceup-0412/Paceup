@@ -1,296 +1,249 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PACEON — Find Your Pace</title>
-<meta name="theme-color" content="#090b09">
+<meta name="theme-color" content="#080a08">
+<title>PACEON — Future Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#090b09;
-  --panel:#111511;
-  --panel2:#171d17;
-  --lime:#b5f542;
-  --text:#f4f7f1;
-  --muted:#899187;
-  --border:#252d24;
-  --red:#ff6565;
+:root{
+ --bg:#080a08;--surface:#101410;--surface2:#151c15;
+ --line:#263026;--lime:#b8fa46;--white:#f4f7f1;
+ --muted:#879184;--red:#ff6969;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{display:flex;min-height:100vh}
+.app{min-height:100vh}
 .sidebar{
-  width:245px;background:#0d100d;border-right:1px solid var(--border);
-  padding:28px 18px;position:fixed;inset:0 auto 0 0;
-  display:flex;flex-direction:column;z-index:5;
+ position:fixed;inset:0 auto 0 0;width:245px;padding:30px 19px;
+ background:#0b0e0b;border-right:1px solid var(--line);
+ display:flex;flex-direction:column;z-index:10
 }
-.logo{font-size:27px;font-weight:950;letter-spacing:-1.5px;margin:4px 10px 38px}
+.logo{font:900 28px 'Space Grotesk';letter-spacing:-1.8px;margin:2px 10px 43px}
 .logo span{color:var(--lime)}
-.nav-label{font-size:10px;color:var(--muted);letter-spacing:2px;margin:0 10px 12px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#667061;margin:0 12px 12px;font-weight:800}
 .nav-btn{
-  display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;
-  margin:3px 0;background:transparent;border:0;border-radius:10px;
-  color:#aab2a6;text-align:left;font-size:14px;font-weight:650;
+ width:100%;border:1px solid transparent;background:transparent;
+ color:#929c8e;text-align:left;padding:13px 13px;border-radius:11px;
+ margin:3px 0;display:flex;align-items:center;gap:13px;
+ font-size:13px;font-weight:700;transition:.2s
 }
-.nav-btn:hover,.nav-btn.active{background:#1b2418;color:var(--lime)}
+.nav-btn:hover{background:#151c15;color:white}
+.nav-btn.active{background:#1b2718;border-color:#35452c;color:var(--lime)}
 .nav-btn .ico{width:20px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:18px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
 .user-mini{display:flex;align-items:center;gap:11px;padding:8px}
-.avatar{
-  width:36px;height:36px;border-radius:50%;background:var(--lime);
-  color:#111;font-weight:900;display:grid;place-items:center;overflow:hidden;
-}
+.avatar{width:37px;height:37px;border-radius:50%;background:var(--lime);color:#10140c;display:grid;place-items:center;font-weight:900;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.user-mini strong{font-size:13px;display:block}
+.user-mini strong{display:block;font-size:13px}
 .user-mini small{font-size:11px;color:var(--muted)}
-main{margin-left:245px;width:calc(100% - 245px);padding:35px 42px 60px;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--lime);font-weight:800}
-h1{font-size:32px;letter-spacing:-1.2px;margin:8px 0}
-.subtitle{color:var(--muted);font-size:14px}
+main{margin-left:245px;padding:34px 42px 60px;max-width:1700px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:31px}
+.eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:900;color:var(--lime)}
+h1{font:700 33px 'Space Grotesk';letter-spacing:-1.4px;margin:8px 0 4px}
+.subtitle{color:var(--muted);font-size:13px}
 .top-right{display:flex;align-items:center;gap:12px}
-.status{border:1px solid var(--border);padding:9px 13px;border-radius:30px;font-size:12px;color:var(--lime)}
-.page{display:none}
-.page.active{display:block}
+.live-pill{border:1px solid #35442e;color:var(--lime);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:800;letter-spacing:1px}
+.page{display:none}.page.active{display:block}
 .grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
 .card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:21px;
+ background:linear-gradient(145deg,#141a14,#0e120e);
+ border:1px solid var(--line);border-radius:17px;padding:21px;
+ box-shadow:0 8px 30px #0002
 }
-.stat-label{font-size:12px;color:var(--muted);margin-bottom:14px}
-.stat-value{font-size:29px;font-weight:850;letter-spacing:-1px}
-.stat-unit{font-size:12px;color:var(--muted);margin-left:5px}
-.stat-foot{font-size:11px;color:var(--muted);margin-top:9px}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:1.6px;font-weight:800;margin-bottom:16px}
+.stat-value{font:700 30px 'Space Grotesk';letter-spacing:-1.3px}
+.stat-unit{font:700 11px 'DM Sans';letter-spacing:1px;color:var(--muted);margin-left:5px}
+.stat-foot{font-size:11px;color:var(--muted);margin-top:10px}
 .lime{color:var(--lime)}
-.two{grid-template-columns:1.5fr 1fr}
+.two{grid-template-columns:1.45fr 1fr}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
-.section-head h2{font-size:17px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:27px 0 14px}
+.section-head h2{font:700 17px 'Space Grotesk';margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
 .btn{
-  border:0;border-radius:9px;padding:11px 16px;
-  background:var(--lime);color:#10140c;font-weight:850;font-size:12px;
+ border:1px solid var(--lime);background:var(--lime);color:#10150c;
+ padding:11px 16px;border-radius:9px;font-size:11px;font-weight:900;
+ transition:.2s;letter-spacing:.3px
 }
-.btn:hover{filter:brightness(1.08)}
-.btn.secondary{background:#202820;color:var(--text);border:1px solid var(--border)}
-.btn.danger{background:#351b1b;color:#ff8888}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 20px #b8fa4628}
+.btn.secondary{background:#171e17;color:var(--white);border-color:#303b30}
+.btn.danger{background:#321c1c;color:#ff9696;border-color:#542c2c}
 .btn.small{padding:8px 11px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
 input,select{
-  width:100%;background:#0b0e0b;border:1px solid var(--border);
-  border-radius:9px;padding:12px;color:var(--text);outline:none;
+ width:100%;background:#090d09;border:1px solid #303a30;
+ color:white;border-radius:9px;padding:12px;outline:none
 }
 input:focus,select:focus{border-color:var(--lime)}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:8px}
 .field{margin-bottom:15px}
-.progress{height:9px;background:#283027;border-radius:20px;overflow:hidden;margin:16px 0 9px}
-.progress>div{height:100%;background:var(--lime);border-radius:20px;transition:width .3s}
-.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.chart{height:165px;display:flex;align-items:end;gap:12px;padding-top:20px}
-.chart-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}
+.progress{height:8px;background:#283027;border-radius:20px;overflow:hidden;margin:17px 0 10px}
+.progress>div{height:100%;background:linear-gradient(90deg,#79bb2c,var(--lime));border-radius:20px;transition:width .3s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.chart{height:170px;display:flex;align-items:end;gap:12px;padding-top:20px}
+.chart-day{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
 .bar-wrap{height:125px;width:100%;display:flex;align-items:end;justify-content:center}
-.bar{width:min(27px,75%);background:#35412e;border-radius:6px 6px 2px 2px;min-height:3px}
-.bar.today{background:var(--lime)}
-.chart-day small{font-size:10px;color:var(--muted)}
-.chart-day span{font-size:10px;color:var(--muted)}
-.run-box{text-align:center;padding:30px 20px}
-.timer{font-size:62px;font-weight:900;letter-spacing:-3px;margin:20px 0}
+.bar{width:min(28px,75%);background:#394632;border-radius:6px 6px 2px 2px;min-height:3px;transition:height .3s}
+.bar.today{background:var(--lime);box-shadow:0 0 16px #b8fa4644}
+.chart-day small,.chart-day span{font-size:10px;color:var(--muted)}
+.badge{font-size:9px;color:var(--lime);background:#202b19;border:1px solid #33452a;padding:6px 9px;border-radius:30px;letter-spacing:1px;font-weight:900}
+.hero{
+ background:radial-gradient(ellipse at 85% 15%,#b8fa461a,transparent 42%),linear-gradient(115deg,#182217,#101510 70%);
+ border:1px solid #34432d;border-radius:19px;padding:26px;margin-bottom:18px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.hero h2{font:700 24px 'Space Grotesk';margin:9px 0}
+.hero p{color:#9ba697;font-size:12px;max-width:430px;line-height:1.7}
+.hero-mark{font:700 66px 'Space Grotesk';color:#b8fa46;opacity:.85;letter-spacing:-7px}
+.run-box{text-align:center;padding:35px 20px;background:radial-gradient(ellipse at 50% 35%,#b8fa4610,transparent 60%),#101410}
+.timer{font:700 65px 'Space Grotesk';letter-spacing:-3px;margin:24px 0}
 .run-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .record-row,.history-row,.plan-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;padding:14px 0;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ padding:15px 0;border-bottom:1px solid var(--line)
 }
 .record-row:last-child,.history-row:last-child,.plan-row:last-child{border-bottom:0}
-.record-row strong,.history-row strong{font-size:13px}
-.record-row small,.history-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.record-value{font-weight:800;color:var(--lime)}
-.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-.profile-head{display:flex;align-items:center;gap:18px;margin-bottom:24px}
-.profile-avatar{width:76px;height:76px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}
+.record-row strong,.history-row strong{font-size:12px}
+.record-row small,.history-row small,.plan-row small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.record-value{font:700 18px 'Space Grotesk';color:var(--lime)}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+.profile-head{display:flex;align-items:center;gap:17px;margin-bottom:24px}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:var(--lime);color:#10140c;display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-size:22px;font-weight:850}
-.profile-meta{color:var(--muted);font-size:12px;margin-top:5px}
-.badge{font-size:10px;color:var(--lime);background:#202b19;padding:6px 9px;border-radius:20px}
-.modal{
-  display:none;position:fixed;inset:0;background:#000b;z-index:20;
-  align-items:center;justify-content:center;padding:18px;
-}
+.profile-name{font:700 22px 'Space Grotesk'}
+.profile-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
-.modal-box{
-  width:100%;max-width:440px;background:var(--panel);
-  border:1px solid var(--border);border-radius:16px;padding:25px;
-}
-.modal-box h2{margin:0 0 20px;font-size:21px}
+.modal-box{width:100%;max-width:440px;background:#131913;border:1px solid #3b4937;border-radius:17px;padding:25px}
+.modal-box h2{font:700 21px 'Space Grotesk';margin:0 0 20px}
 .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
-.toast{
-  position:fixed;bottom:25px;right:25px;background:var(--lime);color:#10140c;
-  padding:13px 18px;border-radius:10px;font-size:13px;font-weight:800;
-  display:none;z-index:40;
-}
+.toast{position:fixed;bottom:25px;right:25px;background:var(--lime);color:#10140c;padding:13px 18px;border-radius:10px;font-size:12px;font-weight:900;display:none;z-index:50}
 .toast.show{display:block}
+footer{text-align:center;color:#566052;font-size:10px;letter-spacing:1px;margin-top:45px}
 .mobile-menu{display:none}
-footer{color:#626b60;font-size:11px;text-align:center;margin-top:45px}
-@media(max-width:1050px){
-  main{padding:28px 24px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .two{grid-template-columns:1fr}
-}
+@media(max-width:1050px){main{padding:28px 24px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media(max-width:700px){
-  .sidebar{width:100%;height:65px;inset:auto 0 0;padding:5px 8px;flex-direction:row;justify-content:space-around;border-top:1px solid var(--border);border-right:0}
-  .logo,.nav-label,.sidebar-bottom{display:none}
-  .nav-btn{width:auto;flex:1;flex-direction:column;gap:3px;padding:7px 2px;margin:0;font-size:9px}
-  .nav-btn .ico{font-size:17px}
-  main{margin:0;width:100%;padding:23px 15px 95px}
-  .topbar{margin-bottom:23px}
-  h1{font-size:27px}
-  .status{display:none}
-  .stats{gap:10px}
-  .card{padding:16px}
-  .stat-value{font-size:24px}
-  .three{grid-template-columns:1fr}
-  .timer{font-size:49px}
+ .sidebar{width:100%;height:66px;inset:auto 0 0;padding:5px 7px;flex-direction:row;justify-content:space-around;border-top:1px solid var(--line);border-right:0}
+ .logo,.nav-label,.sidebar-bottom{display:none}
+ .nav-btn{width:auto;flex:1;flex-direction:column;gap:3px;padding:7px 2px;margin:0;font-size:9px}
+ .nav-btn .ico{font-size:17px}
+ main{margin:0;padding:22px 14px 95px}
+ h1{font-size:27px}.topbar{margin-bottom:22px}.live-pill{display:none}
+ .stats{gap:9px}.card{padding:15px}.stat-value{font-size:24px}
+ .three{grid-template-columns:1fr}
+ .hero{padding:19px}.hero h2{font-size:20px}.hero-mark{font-size:44px}
+ .timer{font-size:48px}
 }
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
-  <div class="logo">PACE<span>ON</span>.</div>
-  <div class="nav-label">MENU</div>
-  <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-  <button class="nav-btn" data-page="training"><span class="ico">◈</span>Training</button>
-  <button class="nav-btn" data-page="run"><span class="ico">▶</span>Start running</button>
-  <button class="nav-btn" data-page="history"><span class="ico">◷</span>History</button>
-  <button class="nav-btn" data-page="profile"><span class="ico">◎</span>Profile</button>
-  <div class="sidebar-bottom">
-    <div class="user-mini">
-      <div class="avatar" id="miniAvatar">P</div>
-      <div><strong id="miniName">Runner</strong><small>PACEON member</small></div>
-    </div>
-  </div>
+ <div class="logo">PACE<span>ON</span>.</div>
+ <div class="nav-label">WORKSPACE</div>
+ <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+ <button class="nav-btn" data-page="training"><span class="ico">◈</span>Training</button>
+ <button class="nav-btn" data-page="run"><span class="ico">▶</span>Start running</button>
+ <button class="nav-btn" data-page="history"><span class="ico">◷</span>History</button>
+ <button class="nav-btn" data-page="profile"><span class="ico">◎</span>Profile</button>
+ <div class="sidebar-bottom"><div class="user-mini"><div class="avatar" id="miniAvatar">P</div><div><strong id="miniName">Runner</strong><small>PACEON MEMBER</small></div></div></div>
 </aside>
-
 <main>
 <header class="topbar">
-  <div>
-    <div class="eyebrow">PACEON / YOUR RUNNING SPACE</div>
-    <h1 id="pageTitle">Welcome back.</h1>
-    <div class="subtitle" id="pageSubtitle">Every step moves you forward.</div>
-  </div>
-  <div class="top-right"><span class="status">● YOUR JOURNEY STARTS HERE</span></div>
+ <div><div class="eyebrow">PACEON / PERFORMANCE SYSTEM</div><h1 id="pageTitle">Welcome back.</h1><div class="subtitle" id="pageSubtitle">Every step moves you forward.</div></div>
+ <div class="top-right"><span class="live-pill">● YOUR JOURNEY STARTS HERE</span></div>
 </header>
 
 <section class="page active" id="page-dashboard">
-  <div class="grid stats">
-    <div class="card"><div class="stat-label">TOTAL DISTANCE</div><div class="stat-value" id="totalDistance">0.0<span class="stat-unit">KM</span></div><div class="stat-foot">All your recorded runs</div></div>
-    <div class="card"><div class="stat-label">TOTAL RUNS</div><div class="stat-value" id="totalRuns">0</div><div class="stat-foot">Every session counts</div></div>
-    <div class="card"><div class="stat-label">THIS WEEK</div><div class="stat-value" id="weekDistance">0.0<span class="stat-unit">KM</span></div><div class="stat-foot" id="weekRuns">0 runs this week</div></div>
-    <div class="card"><div class="stat-label">AVERAGE PACE</div><div class="stat-value" id="avgPace">--:--<span class="stat-unit">/KM</span></div><div class="stat-foot">Based on saved runs</div></div>
-  </div>
-
-  <div class="grid two">
-    <div class="card">
-      <div class="section-head" style="margin-top:0"><div><h2>Weekly activity</h2><p>Your running progress over the last 7 days</p></div><span class="badge">THIS WEEK</span></div>
-      <div class="chart" id="weekChart"></div>
-    </div>
-    <div class="card">
-      <div class="section-head" style="margin-top:0"><div><h2>Your weekly goal</h2><p>Small steps. Big progress.</p></div><button class="btn secondary small" id="editGoalBtn">Edit goal</button></div>
-      <div style="font-size:29px;font-weight:900" id="goalProgressText">0 / 3 <span class="stat-unit">runs</span></div>
-      <div class="progress"><div id="goalBar" style="width:0%"></div></div>
-      <div class="progress-meta"><span id="goalLeft">3 runs to go</span><span id="goalPercent">0%</span></div>
-    </div>
-  </div>
-
-  <div class="section-head"><div><h2>Personal records</h2><p>Your achievements so far</p></div></div>
-  <div class="grid three">
-    <div class="card"><div class="stat-label">LONGEST RUN</div><div class="stat-value" id="longestRun">0.0<span class="stat-unit">KM</span></div></div>
-    <div class="card"><div class="stat-label">FASTEST PACE</div><div class="stat-value" id="fastestPace">--:--</div><div class="stat-foot">Minutes per kilometer</div></div>
-    <div class="card"><div class="stat-label">TOTAL TIME</div><div class="stat-value" id="totalTime">0<span class="stat-unit">HRS</span></div></div>
-  </div>
-
-  <div class="section-head"><div><h2>Recent runs</h2><p>Your latest running sessions</p></div><button class="btn secondary small" data-go="history">View all</button></div>
-  <div class="card" id="recentRuns"></div>
+ <div class="hero">
+  <div><div class="eyebrow">YOUR NEXT LEVEL STARTS HERE</div><h2>Make every run count.</h2><p>Build your consistency. Track your progress. Discover what you're capable of. Your pace, your journey.</p><button class="btn" data-go="run">START A RUN ↗</button></div>
+  <div class="hero-mark">P.</div>
+ </div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">TOTAL DISTANCE</div><div class="stat-value" id="totalDistance">0.0<span class="stat-unit">KM</span></div><div class="stat-foot">All recorded runs</div></div>
+  <div class="card"><div class="stat-label">TOTAL RUNS</div><div class="stat-value" id="totalRuns">0</div><div class="stat-foot">Every session counts</div></div>
+  <div class="card"><div class="stat-label">THIS WEEK</div><div class="stat-value" id="weekDistance">0.0<span class="stat-unit">KM</span></div><div class="stat-foot" id="weekRuns">0 runs this week</div></div>
+  <div class="card"><div class="stat-label">AVERAGE PACE</div><div class="stat-value" id="avgPace">--:--<span class="stat-unit">/KM</span></div><div class="stat-foot">Minutes per kilometer</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Weekly activity</h2><p>Your last seven days</p></div><span class="badge">ACTIVITY</span></div><div class="chart" id="weekChart"></div></div>
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Weekly objective</h2><p>Consistency creates progress</p></div><button class="btn secondary small" id="editGoalBtn">EDIT</button></div><div class="stat-value" id="goalProgressText">0 / 3</div><div class="progress"><div id="goalBar" style="width:0%"></div></div><div class="progress-meta"><span id="goalLeft">3 runs to go</span><span id="goalPercent">0%</span></div></div>
+ </div>
+ <div class="section-head"><div><h2>Personal records</h2><p>Your achievements so far</p></div></div>
+ <div class="grid three">
+  <div class="card"><div class="stat-label">LONGEST RUN</div><div class="stat-value" id="longestRun">0.0 KM</div></div>
+  <div class="card"><div class="stat-label">FASTEST PACE</div><div class="stat-value" id="fastestPace">--:--</div><div class="stat-foot">Minutes per kilometer</div></div>
+  <div class="card"><div class="stat-label">TOTAL TIME</div><div class="stat-value" id="totalTime">0 HRS</div></div>
+ </div>
+ <div class="section-head"><div><h2>Recent sessions</h2><p>Your latest running activity</p></div><button class="btn secondary small" data-go="history">VIEW ALL ↗</button></div>
+ <div class="card" id="recentRuns"></div>
 </section>
 
 <section class="page" id="page-training">
-  <div class="card">
-    <div class="section-head" style="margin-top:0"><div><h2>Your training plan</h2><p>A simple weekly structure to help you stay consistent.</p></div><span class="badge" id="trainingLevel">BEGINNER</span></div>
-    <div id="trainingPlan"></div>
-    <p class="stat-foot">Training suggestions are general examples. Adjust your effort and rest according to how you feel.</p>
-  </div>
-  <div class="section-head"><div><h2>Monthly overview</h2><p>Your progress this month</p></div></div>
-  <div class="grid stats">
-    <div class="card"><div class="stat-label">DISTANCE</div><div class="stat-value" id="monthDistance">0.0 KM</div></div>
-    <div class="card"><div class="stat-label">RUNS</div><div class="stat-value" id="monthRuns">0</div></div>
-    <div class="card"><div class="stat-label">RUNNING TIME</div><div class="stat-value" id="monthTime">0 MIN</div></div>
-    <div class="card"><div class="stat-label">AVERAGE DISTANCE</div><div class="stat-value" id="monthAverage">0.0 KM</div></div>
-  </div>
+ <div class="card">
+  <div class="section-head" style="margin-top:0"><div><h2>Your training system</h2><p>A weekly structure for your running journey</p></div><span class="badge" id="trainingLevel">BEGINNER</span></div>
+  <div id="trainingPlan"></div>
+  <p class="stat-foot">General training suggestions. Adjust the effort to your fitness and recovery.</p>
+ </div>
+ <div class="section-head"><div><h2>Monthly performance</h2><p>Your progress this month</p></div></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">DISTANCE</div><div class="stat-value" id="monthDistance">0 KM</div></div>
+  <div class="card"><div class="stat-label">RUNS</div><div class="stat-value" id="monthRuns">0</div></div>
+  <div class="card"><div class="stat-label">RUNNING TIME</div><div class="stat-value" id="monthTime">0 MIN</div></div>
+  <div class="card"><div class="stat-label">AVERAGE DISTANCE</div><div class="stat-value" id="monthAverage">0 KM</div></div>
+ </div>
 </section>
 
 <section class="page" id="page-run">
-  <div class="card run-box">
-    <div class="eyebrow">PACEON / RUN SESSION</div>
-    <h2 style="margin:12px 0 0">Make today count.</h2>
-    <p class="subtitle">Start your timer and focus on your run.</p>
-    <div class="timer" id="timer">00:00:00</div>
-    <div class="run-actions">
-      <button class="btn" id="startTimer">Start run</button>
-      <button class="btn secondary" id="pauseTimer" disabled>Pause</button>
-      <button class="btn secondary" id="resetTimer">Reset</button>
-    </div>
-    <p class="stat-foot" id="timerStatus">Your timer is ready.</p>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h2 style="font-size:17px;margin-top:0">Finish your run</h2>
-    <p class="subtitle">Enter the distance you ran to save your session.</p>
-    <div class="field"><label for="runDistance">Distance (km)</label><input id="runDistance" type="number" min="0.1" max="300" step="0.1" placeholder="For example: 5.2"></div>
-    <button class="btn" id="saveRun">Save running session</button>
-    <p class="stat-foot">Distance is entered manually. GPS tracking can be added in a future version.</p>
-  </div>
+ <div class="card run-box">
+  <div class="eyebrow">PACEON / RUN SESSION</div><h2 style="font:700 23px 'Space Grotesk'">Find your rhythm.</h2>
+  <p class="subtitle">Focus on the moment. We'll track the time.</p>
+  <div class="timer" id="timer">00:00:00</div>
+  <div class="run-actions"><button class="btn" id="startTimer">START RUN</button><button class="btn secondary" id="pauseTimer" disabled>PAUSE</button><button class="btn secondary" id="resetTimer">RESET</button></div>
+  <p class="stat-foot" id="timerStatus">Your timer is ready.</p>
+ </div>
+ <div class="card" style="margin-top:16px"><h2 style="font:700 17px 'Space Grotesk'">Complete your session</h2><p class="subtitle">Enter the distance you covered.</p>
+  <div class="field"><label for="runDistance">DISTANCE (KM)</label><input id="runDistance" type="number" min="0.1" max="300" step="0.1" placeholder="For example: 5.2"></div>
+  <button class="btn" id="saveRun">SAVE SESSION ↗</button>
+  <p class="stat-foot">Distance is entered manually. GPS tracking is not available in this version.</p>
+ </div>
 </section>
 
 <section class="page" id="page-history">
-  <div class="section-head" style="margin-top:0"><div><h2>Running history</h2><p>All your saved running sessions</p></div><span class="badge" id="historyCount">0 RUNS</span></div>
-  <div class="card" id="historyList"></div>
+ <div class="section-head" style="margin-top:0"><div><h2>Running history</h2><p>Your complete activity timeline</p></div><span class="badge" id="historyCount">0 RUNS</span></div>
+ <div class="card" id="historyList"></div>
 </section>
 
 <section class="page" id="page-profile">
-  <div class="card">
-    <div class="profile-head">
-      <div class="profile-avatar" id="profileAvatar">P</div>
-      <div><div class="profile-name" id="profileDisplayName">Runner</div><div class="profile-meta" id="profileDisplayMeta">Beginner runner</div></div>
-    </div>
-    <h2 style="font-size:17px">Your personal details</h2>
-    <div class="field"><label for="profileName">Your name</label><input id="profileName" maxlength="35" placeholder="Your name"></div>
-    <div class="field"><label for="profilePhoto">Profile photo URL (optional)</label><input id="profilePhoto" placeholder="https://example.com/photo.jpg"></div>
-    <div class="field"><label for="profileLevel">Running level</label><select id="profileLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
-    <div class="field"><label for="profileTarget">Your challenge</label><select id="profileTarget"><option>5 KM</option><option>10 KM</option><option>Half marathon</option><option>Marathon</option></select></div>
-    <button class="btn" id="saveProfile">Save profile</button>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h2 style="font-size:17px;margin-top:0">Your PACEON data</h2>
-    <p class="subtitle">Your running sessions and profile are saved in this browser on this device.</p>
-    <p class="stat-foot">This version does not yet have online accounts or cloud synchronization.</p>
-  </div>
+ <div class="card">
+  <div class="profile-head"><div class="profile-avatar" id="profileAvatar">P</div><div><div class="profile-name" id="profileDisplayName">Runner</div><div class="profile-meta" id="profileDisplayMeta">Beginner runner</div></div></div>
+  <h2 style="font:700 17px 'Space Grotesk'">Personal information</h2>
+  <div class="field"><label for="profileName">YOUR NAME</label><input id="profileName" maxlength="35" placeholder="Your name"></div>
+  <div class="field"><label for="profilePhoto">PROFILE PHOTO URL (OPTIONAL)</label><input id="profilePhoto" placeholder="https://example.com/photo.jpg"></div>
+  <div class="field"><label for="profileLevel">RUNNING LEVEL</label><select id="profileLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+  <div class="field"><label for="profileTarget">YOUR CHALLENGE</label><select id="profileTarget"><option>5 KM</option><option>10 KM</option><option>Half marathon</option><option>Marathon</option></select></div>
+  <button class="btn" id="saveProfile">SAVE PROFILE ↗</button>
+ </div>
+ <div class="card" style="margin-top:16px"><h2 style="font:700 17px 'Space Grotesk'">Your PACEON data</h2><p class="subtitle">Your data is saved in this browser on this device.</p><p class="stat-foot">Online accounts and cloud synchronization are not yet enabled.</p></div>
 </section>
-
 <footer>PACEON © 2026 — FIND YOUR PACE.</footer>
 </main>
 </div>
 
-<div class="modal" id="goalModal">
-  <div class="modal-box">
-    <h2>Set your weekly goal</h2>
-    <div class="field"><label for="goalType">Goal type</label><select id="goalType"><option value="runs">Number of runs</option><option value="km">Distance in kilometers</option></select></div>
-    <div class="field"><label for="goalAmount">Your weekly target</label><input type="number" id="goalAmount" min="1" max="200" step="0.5" value="3"></div>
-    <div class="modal-actions"><button class="btn secondary" id="cancelGoal">Cancel</button><button class="btn" id="confirmGoal">Save goal</button></div>
-  </div>
-</div>
+<div class="modal" id="goalModal"><div class="modal-box">
+ <h2>Configure weekly objective</h2>
+ <div class="field"><label for="goalType">GOAL TYPE</label><select id="goalType"><option value="runs">Number of runs</option><option value="km">Distance in kilometers</option></select></div>
+ <div class="field"><label for="goalAmount">WEEKLY TARGET</label><input type="number" id="goalAmount" min="1" max="200" step="0.5" value="3"></div>
+ <div class="modal-actions"><button class="btn secondary" id="cancelGoal">CANCEL</button><button class="btn" id="confirmGoal">SAVE GOAL</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -298,285 +251,136 @@ footer{color:#626b60;font-size:11px;text-align:center;margin-top:45px}
 "use strict";
 const KEY="paceup_v6_data";
 const $=id=>document.getElementById(id);
-const defaults={
-  profile:{name:"Runner",photo:"",level:"Beginner",target:"5 KM"},
-  goal:{type:"runs",amount:3},
-  runs:[]
-};
+const defaults={profile:{name:"Runner",photo:"",level:"Beginner",target:"5 KM"},goal:{type:"runs",amount:3},runs:[]};
 let data;
 try{
-  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
-  data=saved&&typeof saved==="object"?{...defaults,...saved}:structuredClone(defaults);
-  data.profile={...defaults.profile,...(data.profile||{})};
-  data.goal={...defaults.goal,...(data.goal||{})};
-  data.runs=Array.isArray(data.runs)?data.runs:[];
-}catch(e){data=structuredClone(defaults)}
-let elapsed=0;
-let startedAt=null;
-let interval=null;
-let running=false;
-let paused=false;
-
-function saveData(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(data));
-    return true;
-  }catch(e){toast("Opslaan is niet gelukt.");return false}
-}
-function toast(message){
-  const el=$("toast");el.textContent=message;el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"),2500);
-}
-function formatTime(seconds){
-  seconds=Math.max(0,Math.floor(seconds));
-  const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
-  return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
-}
-function formatPace(seconds,distance){
-  if(!distance||distance<=0||!seconds)return "--:--";
-  const pace=Math.round(seconds/distance);
-  return String(Math.floor(pace/60)).padStart(2,"0")+":"+String(pace%60).padStart(2,"0");
-}
-function weekStart(date){
-  const d=new Date(date);d.setHours(0,0,0,0);
-  d.setDate(d.getDate()-((d.getDay()+6)%7));return d;
-}
-function isThisWeek(date){
-  const d=new Date(date);const start=weekStart(new Date());
-  return d>=start&&d<new Date(start.getTime()+7*86400000);
-}
-function safeDate(date){
-  const d=new Date(date);return isNaN(d)?"Unknown date":d.toLocaleDateString("nl-NL",{day:"numeric",month:"short",year:"numeric"});
-}
-function escapeHTML(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+ const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ data=saved&&typeof saved==="object"?{...defaults,...saved}:JSON.parse(JSON.stringify(defaults));
+ data.profile={...defaults.profile,...(data.profile||{})};
+ data.goal={...defaults.goal,...(data.goal||{})};
+ data.runs=Array.isArray(data.runs)?data.runs:[];
+}catch(e){data=JSON.parse(JSON.stringify(defaults))}
+let elapsed=0,startedAt=null,interval=null,running=false,paused=false;
+function saveData(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast("Could not save your data.");return false}}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)}
+function formatTime(seconds){seconds=Math.max(0,Math.floor(seconds));const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
+function formatPace(seconds,distance){if(!distance||distance<=0||!seconds)return"--:--";const p=Math.round(seconds/distance);return String(Math.floor(p/60)).padStart(2,"0")+":"+String(p%60).padStart(2,"0")}
+function weekStart(date){const d=new Date(date);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function isThisWeek(date){const d=new Date(date),s=weekStart(new Date());return d>=s&&d<new Date(s.getTime()+7*86400000)}
+function safeDate(date){const d=new Date(date);return isNaN(d)?"Unknown date":d.toLocaleDateString("nl-NL",{day:"numeric",month:"short",year:"numeric"})}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderProfile(){
-  const p=data.profile;
-  $("profileName").value=p.name||"";
-  $("profilePhoto").value=p.photo||"";
-  $("profileLevel").value=p.level||"Beginner";
-  $("profileTarget").value=p.target||"5 KM";
-  $("profileDisplayName").textContent=p.name||"Runner";
-  $("profileDisplayMeta").textContent=(p.level||"Beginner")+" runner · Goal: "+(p.target||"5 KM");
-  const initials=(p.name||"R").trim().charAt(0).toUpperCase();
-  ["profileAvatar","miniAvatar"].forEach(id=>{
-    const el=$(id);
-    if(p.photo){
-      el.innerHTML="<img src='"+escapeHTML(p.photo)+"' alt='Profile photo' onerror=\"this.parentElement.textContent='"+
-        escapeHTML(initials)+"'\">";
-    }else{el.textContent=initials}
-  });
-  $("miniName").textContent=p.name||"Runner";
-  $("trainingLevel").textContent=(p.level||"Beginner").toUpperCase();
+ const p=data.profile,initial=(p.name||"R").trim().charAt(0).toUpperCase();
+ $("profileName").value=p.name||"";$("profilePhoto").value=p.photo||"";
+ $("profileLevel").value=p.level||"Beginner";$("profileTarget").value=p.target||"5 KM";
+ $("profileDisplayName").textContent=p.name||"Runner";
+ $("profileDisplayMeta").textContent=(p.level||"Beginner")+" runner · Goal: "+(p.target||"5 KM");
+ ["profileAvatar","miniAvatar"].forEach(id=>{const el=$(id);if(p.photo){el.innerHTML="<img src='"+esc(p.photo)+"' alt='Profile' onerror=\"this.parentElement.textContent='"+esc(initial)+"'\">"}else el.textContent=initial});
+ $("miniName").textContent=p.name||"Runner";$("trainingLevel").textContent=(p.level||"Beginner").toUpperCase();
 }
 function renderGoal(){
-  const weekly=data.runs.filter(r=>isThisWeek(r.date));
-  const current=data.goal.type==="km"
-    ?weekly.reduce((s,r)=>s+Number(r.distance||0),0)
-    :weekly.length;
-  const target=Number(data.goal.amount)||1;
-  const unit=data.goal.type==="km"?"KM":"runs";
-  const percent=Math.min(100,Math.round(current/target*100));
-  $("goalProgressText").innerHTML=Number(current.toFixed(1))+" / "+target+' <span class="stat-unit">'+unit+'</span>';
-  $("goalBar").style.width=percent+"%";
-  $("goalPercent").textContent=percent+"%";
-  $("goalLeft").textContent=current>=target?"Weekly goal completed!":(target-current).toFixed(data.goal.type==="km"?1:0)+" "+unit+" to go";
+ const weekly=data.runs.filter(r=>isThisWeek(r.date));
+ const current=data.goal.type==="km"?weekly.reduce((s,r)=>s+Number(r.distance||0),0):weekly.length;
+ const target=Number(data.goal.amount)||1,unit=data.goal.type==="km"?"KM":"runs",pct=Math.min(100,Math.round(current/target*100));
+ $("goalProgressText").innerHTML=Number(current.toFixed(1))+" / "+target+' <span class="stat-unit">'+unit+'</span>';
+ $("goalBar").style.width=pct+"%";$("goalPercent").textContent=pct+"%";
+ $("goalLeft").textContent=current>=target?"Weekly goal completed!":(target-current).toFixed(data.goal.type==="km"?1:0)+" "+unit+" to go";
 }
 function renderChart(){
-  const now=new Date();
-  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  const values=[];
-  for(let i=6;i>=0;i--){
-    const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-i);
-    const key=d.toDateString();
-    const km=data.runs.filter(r=>new Date(r.date).toDateString()===key).reduce((s,r)=>s+Number(r.distance||0),0);
-    values.push({day:days[d.getDay()],km,today:i===0});
-  }
-  const max=Math.max(1,...values.map(v=>v.km));
-  $("weekChart").innerHTML=values.map(v=>`
-    <div class="chart-day">
-      <div class="bar-wrap"><div class="bar ${v.today?"today":""}" style="height:${Math.max(3,v.km/max*100)}%"></div></div>
-      <span>${v.km? v.km.toFixed(1):" "}</span><small>${v.day}</small>
-    </div>`).join("");
+ const now=new Date(),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],values=[];
+ for(let i=6;i>=0;i--){const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const km=data.runs.filter(r=>new Date(r.date).toDateString()===d.toDateString()).reduce((s,r)=>s+Number(r.distance||0),0);values.push({day:days[d.getDay()],km,today:i===0})}
+ const max=Math.max(1,...values.map(v=>v.km));
+ $("weekChart").innerHTML=values.map(v=>`<div class="chart-day"><div class="bar-wrap"><div class="bar ${v.today?"today":""}" style="height:${Math.max(3,v.km/max*100)}%"></div></div><span>${v.km?v.km.toFixed(1):" "}</span><small>${v.day}</small></div>`).join("");
 }
-function runRow(r,withDelete){
-  return `<div class="history-row">
-    <div><strong>${Number(r.distance).toFixed(1)} km</strong><small>${safeDate(r.date)} · ${formatTime(r.duration||0)}</small></div>
-    <div style="text-align:right"><strong class="lime">${formatPace(r.duration,r.distance)} /km</strong>
-    ${withDelete?`<button class="btn danger small delete-run" data-id="${escapeHTML(r.id)}" style="display:block;margin-top:7px">Delete</button>`:""}</div>
-  </div>`;
+function runRow(r,del){
+ return `<div class="history-row"><div><strong>${Number(r.distance).toFixed(1)} km</strong><small>${safeDate(r.date)} · ${formatTime(r.duration||0)}</small></div><div style="text-align:right"><strong class="lime">${formatPace(r.duration,r.distance)} /km</strong>${del?`<button class="btn danger small delete-run" data-id="${esc(r.id)}" style="display:block;margin-top:7px">DELETE</button>`:""}</div></div>`;
 }
 function renderHistory(){
-  const sorted=[...data.runs].sort((a,b)=>new Date(b.date)-new Date(a.date));
-  $("historyCount").textContent=sorted.length+" RUNS";
-  $("historyList").innerHTML=sorted.length?sorted.map(r=>runRow(r,true)).join(""):'<div class="empty">No runs saved yet. Your first run is waiting for you.</div>';
-  $("recentRuns").innerHTML=sorted.length?sorted.slice(0,3).map(r=>runRow(r,false)).join(""):'<div class="empty">Your recent runs will appear here.</div>';
+ const sorted=[...data.runs].sort((a,b)=>new Date(b.date)-new Date(a.date));
+ $("historyCount").textContent=sorted.length+" RUNS";
+ $("historyList").innerHTML=sorted.length?sorted.map(r=>runRow(r,true)).join():'<div class="empty">No sessions yet. Your first run is waiting.</div>';
+ $("recentRuns").innerHTML=sorted.length?sorted.slice(0,3).map(r=>runRow(r,false)).join():'<div class="empty">Your recent runs will appear here.</div>';
 }
 function renderStats(){
-  const runs=data.runs;
-  const totalKm=runs.reduce((s,r)=>s+Number(r.distance||0),0);
-  const totalSec=runs.reduce((s,r)=>s+Number(r.duration||0),0);
-  const timed=runs.filter(r=>Number(r.duration)>0&&Number(r.distance)>0);
-  const timedKm=timed.reduce((s,r)=>s+Number(r.distance),0);
-  const timedSec=timed.reduce((s,r)=>s+Number(r.duration),0);
-  const weekly=runs.filter(r=>isThisWeek(r.date));
-  const weekKm=weekly.reduce((s,r)=>s+Number(r.distance||0),0);
-  $("totalDistance").innerHTML=totalKm.toFixed(1)+'<span class="stat-unit">KM</span>';
-  $("totalRuns").textContent=runs.length;
-  $("weekDistance").innerHTML=weekKm.toFixed(1)+'<span class="stat-unit">KM</span>';
-  $("weekRuns").textContent=weekly.length+" runs this week";
-  $("avgPace").innerHTML=formatPace(timedSec,timedKm)+'<span class="stat-unit">/KM</span>';
-  $("longestRun").innerHTML=(runs.length?Math.max(...runs.map(r=>Number(r.distance||0))):0).toFixed(1)+'<span class="stat-unit">KM</span>';
-  $("fastestPace").textContent=timed.length?formatPace(Math.min(...timed.map(r=>Number(r.duration)/Number(r.distance))),1):"--:--";
-  $("totalTime").innerHTML=(totalSec/3600).toFixed(1)+'<span class="stat-unit">HRS</span>';
-  const now=new Date();
-  const monthly=runs.filter(r=>{
-    const d=new Date(r.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();
-  });
-  const md=monthly.reduce((s,r)=>s+Number(r.distance||0),0);
-  const mt=monthly.reduce((s,r)=>s+Number(r.duration||0),0);
-  $("monthDistance").textContent=md.toFixed(1)+" KM";
-  $("monthRuns").textContent=monthly.length;
-  $("monthTime").textContent=Math.round(mt/60)+" MIN";
-  $("monthAverage").textContent=(monthly.length?md/monthly.length:0).toFixed(1)+" KM";
+ const runs=data.runs,totalKm=runs.reduce((s,r)=>s+Number(r.distance||0),0),totalSec=runs.reduce((s,r)=>s+Number(r.duration||0),0);
+ const timed=runs.filter(r=>Number(r.duration)>0&&Number(r.distance)>0),timedKm=timed.reduce((s,r)=>s+Number(r.distance),0),timedSec=timed.reduce((s,r)=>s+Number(r.duration),0);
+ const weekly=runs.filter(r=>isThisWeek(r.date)),weekKm=weekly.reduce((s,r)=>s+Number(r.distance||0),0);
+ $("totalDistance").innerHTML=totalKm.toFixed(1)+'<span class="stat-unit">KM</span>';
+ $("totalRuns").textContent=runs.length;
+ $("weekDistance").innerHTML=weekKm.toFixed(1)+'<span class="stat-unit">KM</span>';
+ $("weekRuns").textContent=weekly.length+" runs this week";
+ $("avgPace").innerHTML=formatPace(timedSec,timedKm)+'<span class="stat-unit">/KM</span>';
+ $("longestRun").textContent=(runs.length?Math.max(...runs.map(r=>Number(r.distance||0))):0).toFixed(1)+" KM";
+ $("fastestPace").textContent=timed.length?formatPace(Math.min(...timed.map(r=>Number(r.duration)/Number(r.distance))),1):"--:--";
+ $("totalTime").textContent=(totalSec/3600).toFixed(1)+" HRS";
+ const now=new Date(),monthly=runs.filter(r=>{const d=new Date(r.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
+ const md=monthly.reduce((s,r)=>s+Number(r.distance||0),0),mt=monthly.reduce((s,r)=>s+Number(r.duration||0),0);
+ $("monthDistance").textContent=md.toFixed(1)+" KM";$("monthRuns").textContent=monthly.length;
+ $("monthTime").textContent=Math.round(mt/60)+" MIN";$("monthAverage").textContent=(monthly.length?md/monthly.length:0).toFixed(1)+" KM";
 }
 function renderTraining(){
-  const plans={
-    Beginner:[
-      ["Monday","Rest day","Give your body time to recover."],
-      ["Tuesday","Easy run · 20 min","Run at a comfortable pace."],
-      ["Wednesday","Rest day","Recovery matters."],
-      ["Thursday","Easy run · 20 min","Keep your effort relaxed."],
-      ["Friday","Rest day","Prepare for your next session."],
-      ["Saturday","Long easy run · 25 min","Go at a pace you can maintain."],
-      ["Sunday","Walk or recovery","Move gently and recover."]
-    ],
-    Intermediate:[
-      ["Monday","Easy run · 30 min","Comfortable pace."],
-      ["Tuesday","Rest or mobility","Give your body a break."],
-      ["Wednesday","Tempo intervals · 25 min","Include a warm-up and cool-down."],
-      ["Thursday","Easy run · 25 min","Keep it relaxed."],
-      ["Friday","Rest day","Recover."],
-      ["Saturday","Long run · 45 min","Build endurance gradually."],
-      ["Sunday","Recovery jog · 20 min","Keep the effort light."]
-    ],
-    Advanced:[
-      ["Monday","Easy run · 40 min","Comfortable effort."],
-      ["Tuesday","Interval session · 35 min","Warm up and cool down."],
-      ["Wednesday","Recovery · 30 min","Keep it very easy."],
-      ["Thursday","Tempo run · 40 min","Controlled sustained effort."],
-      ["Friday","Rest day","Recover."],
-      ["Saturday","Long run · 60 min","Build endurance."],
-      ["Sunday","Easy run · 30 min","Relaxed pace."]
-    ]
-  };
-  $("trainingPlan").innerHTML=plans[data.profile.level] .map(p=>`
-    <div class="plan-row"><div><strong>${p[0]} — ${p[1]}</strong><small>${p[2]}</small></div><span class="badge">${p[1].startsWith("Rest")?"REST":"TRAIN"}</span></div>`).join("");
+ const plans={
+ Beginner:[["Monday","Rest day","Give your body time to recover."],["Tuesday","Easy run · 20 min","Run at a comfortable pace."],["Wednesday","Rest day","Recovery matters."],["Thursday","Easy run · 20 min","Keep your effort relaxed."],["Friday","Rest day","Prepare for your next session."],["Saturday","Long easy run · 25 min","Go at a pace you can maintain."],["Sunday","Walk or recovery","Move gently and recover."]],
+ Intermediate:[["Monday","Easy run · 30 min","Comfortable pace."],["Tuesday","Rest or mobility","Give your body a break."],["Wednesday","Tempo intervals · 25 min","Include a warm-up and cool-down."],["Thursday","Easy run · 25 min","Keep it relaxed."],["Friday","Rest day","Recover."],["Saturday","Long run · 45 min","Build endurance gradually."],["Sunday","Recovery jog · 20 min","Keep the effort light."]],
+ Advanced:[["Monday","Easy run · 40 min","Comfortable effort."],["Tuesday","Interval session · 35 min","Warm up and cool down."],["Wednesday","Recovery · 30 min","Keep it very easy."],["Thursday","Tempo run · 40 min","Controlled sustained effort."],["Friday","Rest day","Recover."],["Saturday","Long run · 60 min","Build endurance."],["Sunday","Easy run · 30 min","Relaxed pace."]]
+ };
+ $("trainingPlan").innerHTML=plans[data.profile.level].map(p=>`<div class="plan-row"><div><strong>${p[0]} — ${p[1]}</strong><small>${p[2]}</small></div><span class="badge">${p[1].startsWith("Rest")?"REST":"TRAIN"}</span></div>`).join("");
 }
-function renderAll(){
-  renderProfile();renderStats();renderGoal();renderChart();renderHistory();renderTraining();
-}
+function renderAll(){renderProfile();renderStats();renderGoal();renderChart();renderHistory();renderTraining()}
 function showPage(name){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const page=$("page-"+name);if(page)page.classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-  const titles={
-    dashboard:["Welcome back.","Every step moves you forward."],
-    training:["Your training.","Build consistency, one run at a time."],
-    run:["Ready when you are.","Your next run starts here."],
-    history:["Your history.","Every kilometer tells a story."],
-    profile:["Your profile.","Your running journey, your way."]
-  };
-  $("pageTitle").textContent=titles[name][0];
-  $("pageSubtitle").textContent=titles[name][1];
-  window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=$("page-"+name);if(page)page.classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const titles={dashboard:["Welcome back.","Every step moves you forward."],training:["Your training.","Build consistency, one run at a time."],run:["Ready when you are.","Your next run starts here."],history:["Your history.","Every kilometer tells a story."],profile:["Your profile.","Your running journey, your way."]};
+ $("pageTitle").textContent=titles[name][0];$("pageSubtitle").textContent=titles[name][1];window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-
 $("saveProfile").addEventListener("click",()=>{
-  data.profile={
-    name:$("profileName").value.trim()||"Runner",
-    photo:$("profilePhoto").value.trim(),
-    level:$("profileLevel").value,
-    target:$("profileTarget").value
-  };
-  if(saveData()){renderAll();toast("Profile saved!")}
+ data.profile={name:$("profileName").value.trim()||"Runner",photo:$("profilePhoto").value.trim(),level:$("profileLevel").value,target:$("profileTarget").value};
+ if(saveData()){renderAll();toast("Profile saved!")}
 });
-$("editGoalBtn").addEventListener("click",()=>{
-  $("goalType").value=data.goal.type;
-  $("goalAmount").value=data.goal.amount;
-  $("goalModal").classList.add("show");
-});
+$("editGoalBtn").addEventListener("click",()=>{$("goalType").value=data.goal.type;$("goalAmount").value=data.goal.amount;$("goalModal").classList.add("show")});
 $("cancelGoal").addEventListener("click",()=>$("goalModal").classList.remove("show"));
 $("confirmGoal").addEventListener("click",()=>{
-  const amount=Number($("goalAmount").value);
-  const type=$("goalType").value;
-  if(!Number.isFinite(amount)||amount<1||amount>(type==="runs"?7:200)){
-    toast(type==="runs"?"Choose between 1 and 7 runs.":"Choose a target between 1 and 200 km.");return;
-  }
-  data.goal={type,amount};
-  if(saveData()){renderGoal();$("goalModal").classList.remove("show");toast("Weekly goal saved!")}
+ const amount=Number($("goalAmount").value),type=$("goalType").value;
+ if(!Number.isFinite(amount)||amount<1||amount>(type==="runs"?7:200)){toast("Choose a valid weekly target.");return}
+ data.goal={type,amount};if(saveData()){renderGoal();$("goalModal").classList.remove("show");toast("Weekly goal saved!")}
 });
-
-function currentElapsed(){
-  return elapsed+(running&&startedAt?Math.floor((Date.now()-startedAt)/1000):0);
-}
-function updateTimer(){
-  $("timer").textContent=formatTime(currentElapsed());
-}
-function stopInterval(){
-  if(interval){clearInterval(interval);interval=null}
-}
+function currentElapsed(){return elapsed+(running&&startedAt?Math.floor((Date.now()-startedAt)/1000):0)}
+function updateTimer(){$("timer").textContent=formatTime(currentElapsed())}
+function stopInterval(){if(interval){clearInterval(interval);interval=null}}
 $("startTimer").addEventListener("click",()=>{
-  if(running)return;
-  running=true;paused=false;startedAt=Date.now();
-  stopInterval();interval=setInterval(updateTimer,250);
-  $("startTimer").disabled=true;$("pauseTimer").disabled=false;
-  $("pauseTimer").textContent="Pause";$("timerStatus").textContent="Your run is in progress.";
-  updateTimer();
+ if(running)return;running=true;paused=false;startedAt=Date.now();stopInterval();interval=setInterval(updateTimer,250);
+ $("startTimer").disabled=true;$("pauseTimer").disabled=false;$("pauseTimer").textContent="PAUSE";$("timerStatus").textContent="Your run is in progress.";updateTimer();
 });
 $("pauseTimer").addEventListener("click",()=>{
-  if(!running)return;
-  if(!paused){
-    elapsed=currentElapsed();running=false;paused=true;startedAt=null;stopInterval();
-    $("pauseTimer").textContent="Resume";$("timerStatus").textContent="Run paused.";
-    $("startTimer").disabled=true;
-  }else{
-    running=true;paused=false;startedAt=Date.now();
-    interval=setInterval(updateTimer,250);
-    $("pauseTimer").textContent="Pause";$("timerStatus").textContent="Your run is in progress.";
-  }
-  updateTimer();
+ if(!running&&!paused)return;
+ if(!paused){elapsed=currentElapsed();running=false;paused=true;startedAt=null;stopInterval();$("pauseTimer").textContent="RESUME";$("timerStatus").textContent="Run paused."}
+ else{running=true;paused=false;startedAt=Date.now();interval=setInterval(updateTimer,250);$("pauseTimer").textContent="PAUSE";$("timerStatus").textContent="Your run is in progress."}
+ updateTimer();
 });
 $("resetTimer").addEventListener("click",()=>{
-  stopInterval();elapsed=0;startedAt=null;running=false;paused=false;
-  $("timer").textContent="00:00:00";$("startTimer").disabled=false;
-  $("pauseTimer").disabled=true;$("pauseTimer").textContent="Pause";
-  $("timerStatus").textContent="Timer reset. Ready for another run.";
+ stopInterval();elapsed=0;startedAt=null;running=false;paused=false;$("timer").textContent="00:00:00";
+ $("startTimer").disabled=false;$("pauseTimer").disabled=true;$("pauseTimer").textContent="PAUSE";$("timerStatus").textContent="Timer reset. Ready for another run.";
 });
 $("saveRun").addEventListener("click",()=>{
-  const distance=Number($("runDistance").value);
-  const duration=currentElapsed();
-  if(!Number.isFinite(distance)||distance<0.1||distance>300){toast("Enter a distance between 0.1 and 300 km.");return}
-  if(running){elapsed=currentElapsed();running=false;startedAt=null;stopInterval()}
-  const run={id:Date.now().toString(),date:new Date().toISOString(),distance:Number(distance.toFixed(2)),duration};
-  data.runs.push(run);
-  if(data.runs.length>500)data.runs=data.runs.slice(-500);
-  if(saveData()){
-    $("runDistance").value="";
-    $("timer").textContent="00:00:00";elapsed=0;paused=false;running=false;
-    $("startTimer").disabled=false;$("pauseTimer").disabled=true;$("pauseTimer").textContent="Pause";
-    $("timerStatus").textContent="Run saved. Great work!";
-    renderAll();toast("Your run has been saved!");showPage("dashboard");
-  }
+ const distance=Number($("runDistance").value),duration=currentElapsed();
+ if(!Number.isFinite(distance)||distance<0.1||distance>300){toast("Enter a distance between 0.1 and 300 km.");return}
+ if(running){elapsed=currentElapsed();running=false;startedAt=null;stopInterval()}
+ data.runs.push({id:Date.now().toString(),date:new Date().toISOString(),distance:Number(distance.toFixed(2)),duration});
+ if(data.runs.length>500)data.runs=data.runs.slice(-500);
+ if(saveData()){
+  $("runDistance").value="";elapsed=0;paused=false;running=false;$("timer").textContent="00:00:00";
+  $("startTimer").disabled=false;$("pauseTimer").disabled=true;$("pauseTimer").textContent="PAUSE";
+  $("timerStatus").textContent="Run saved. Great work!";renderAll();toast("Your run has been saved!");showPage("dashboard");
+ }
 });
 $("historyList").addEventListener("click",e=>{
-  const btn=e.target.closest(".delete-run");if(!btn)return;
-  if(!confirm("Delete this running session?"))return;
-  data.runs=data.runs.filter(r=>String(r.id)!==btn.dataset.id);
-  if(saveData()){renderAll();toast("Run deleted.")}
+ const btn=e.target.closest(".delete-run");if(!btn)return;
+ if(!confirm("Delete this running session?"))return;
+ data.runs=data.runs.filter(r=>String(r.id)!==btn.dataset.id);
+ if(saveData()){renderAll();toast("Run deleted.")}
 });
 renderAll();
 })();
