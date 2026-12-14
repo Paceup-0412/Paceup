@@ -2,414 +2,979 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d0a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080a09">
 <title>PACEON — Find Your Pace</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" rel="stylesheet">
+
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 
 <style>
 :root{
- --bg:#080d0a;--panel:#111a13;--panel2:#172219;
- --lime:#b6ff35;--lime2:#8bdc18;--text:#f4f8f2;
- --muted:#879488;--border:#29382c;--red:#ff6868;
+  --bg:#080a09;
+  --panel:#111512;
+  --panel2:#171d19;
+  --green:#b7ff35;
+  --green2:#8edb20;
+  --muted:#849087;
+  --line:#252d27;
+  --white:#f4f7f3;
+  --red:#ff6464;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1450px;margin:auto;padding:22px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 23px;border-bottom:1px solid var(--border)}
-.logo{font:700 29px 'Space Grotesk';letter-spacing:2px}
-.logo span{color:var(--lime)}
-.tagline{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.app{max-width:1180px;margin:auto;padding:0 22px 110px}
+header{
+  height:82px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--green)}
 .header-right{display:flex;align-items:center;gap:12px}
-.status{font-size:11px;color:var(--lime)}
-.avatar,.profile-avatar{display:grid;place-items:center;border-radius:50%;background:#293c22;color:var(--lime);font-weight:800}
-.avatar{width:39px;height:39px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:17px 0}
-nav button{background:transparent;color:var(--muted);border:1px solid transparent;padding:11px 15px;border-radius:10px;white-space:nowrap}
-nav button.active,nav button:hover{background:#1b291c;color:var(--lime);border-color:#3a5032}
-.page{display:none}.page.active{display:block}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif}
-h1{font-size:clamp(29px,4vw,43px);margin:8px 0}
+.status-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.small-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-2px;margin:12px 0}
 h2{font-size:21px;margin:0 0 16px}
-h3{font-size:16px;margin:0 0 9px}
+h3{font-size:15px;margin:0 0 8px}
 p{color:var(--muted);line-height:1.6}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--lime);font-weight:800}
-.hero{background:linear-gradient(120deg,#1b2b1b,#0d1510 65%,#20351a);border:1px solid #354c30;border-radius:20px;padding:29px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
-.hero h1 span{color:var(--lime)}
-.hero p{margin-bottom:0}
-.hero-mark{font:700 68px 'Space Grotesk';color:#b6ff3522;letter-spacing:-6px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:19px}
-.stat-label{font-size:11px;color:var(--muted)}
-.stat-value{font:700 29px 'Space Grotesk';margin:10px 0 3px}
-.stat-value small{font:500 12px 'DM Sans';color:var(--muted)}
-.stat-note{font-size:11px;color:var(--lime)}
-.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
-.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:800;background:var(--lime);color:#10170c}
-.btn:hover{background:#d1ff80}
-.btn.secondary{background:#1b281e;color:var(--text);border:1px solid var(--border)}
-.btn.danger{background:#351c1c;color:#ff8585;border:1px solid #633333}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-input,select{width:100%;padding:12px;background:#0b120d;color:var(--text);border:1px solid var(--border);border-radius:9px;margin:7px 0 14px;outline:none}
-input:focus,select:focus{border-color:var(--lime)}
-label{font-size:12px;color:var(--muted)}
-.progress{height:9px;background:#263329;border-radius:20px;overflow:hidden;margin:13px 0}
-.progress div{height:100%;width:0;background:var(--lime);border-radius:20px;transition:.3s}
-.empty{padding:27px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--muted)}
-.run-layout{display:grid;grid-template-columns:1.35fr .8fr;gap:15px}
-#map{height:390px;width:100%;border-radius:14px;background:#101b12;overflow:hidden}
+.page{display:none;padding-top:30px}
+.page.active{display:block}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero{margin:28px 0}
+.hero p{max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:25px 0}
+.stat,.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;padding:20px;
+}
+.stat .number{font-size:clamp(23px,3vw,32px);font-weight:800;margin:12px 0 5px;letter-spacing:-1px}
+.stat .unit{font-size:12px;color:var(--muted)}
+.stat .caption{font-size:11px;color:var(--muted)}
+.green{color:var(--green)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.btn{
+  border:0;border-radius:11px;padding:14px 18px;
+  background:var(--green);color:#10150a;font-weight:900;
+  transition:.2s;
+}
+.btn:hover{background:#d0ff7b;transform:translateY(-1px)}
+.btn.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+.btn.danger{background:#351b1b;color:#ff8888;border:1px solid #633030}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.full{width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.progress{height:8px;background:#29312b;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress span{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .3s}
+.goal-row{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.plan-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.plan-day{font-size:10px;color:var(--green);letter-spacing:1.5px;font-weight:800}
+.plan-card p{font-size:13px;margin:7px 0 0}
+#map{
+  width:100%;height:390px;border-radius:17px;
+  border:1px solid #263129;overflow:hidden;background:#101512;
+}
 .map-wrap{position:relative}
-.map-label{position:absolute;z-index:500;top:12px;left:12px;background:#07100de8;color:var(--lime);padding:8px 11px;border:1px solid #3a5032;border-radius:8px;font-size:10px;font-weight:800}
-.leaflet-container{background:#0b120d}
-.leaflet-tile{filter:invert(1) hue-rotate(85deg) saturate(.65) brightness(.67) contrast(1.12)}
-.leaflet-control-attribution{font-size:9px!important}
-.leaflet-control-zoom a{background:#111c13!important;color:var(--lime)!important;border-color:#344834!important}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111c13;color:white}
-.location-dot{width:20px;height:20px;border-radius:50%;background:var(--lime);border:4px solid white;box-shadow:0 0 0 7px #b6ff3540,0 0 22px var(--lime)}
-.timer{font:700 44px 'Space Grotesk';color:var(--lime);margin:13px 0}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.metric{padding:16px;background:#0b120d;border:1px solid var(--border);border-radius:12px}
-.metric strong{display:block;font:700 25px 'Space Grotesk';margin-top:7px}
-.run-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:#0b120d;border:1px solid var(--border);border-radius:11px}
-.run-row small{display:block;color:var(--muted);margin-top:5px}
-.list{display:flex;flex-direction:column;gap:9px}
-.training-item{padding:14px;background:#0b120d;border:1px solid var(--border);border-radius:11px;margin:9px 0}
-.training-item b{color:var(--lime)}
-.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.profile-avatar{width:58px;height:58px;font-size:23px}
-.setting-row{padding:14px 0;border-bottom:1px solid var(--border)}
-.setting-row:last-child{border:0}
-.setting-row p{font-size:12px;margin:5px 0}
-.toggle{display:flex;align-items:center;gap:10px;color:var(--text);font-size:13px}
-.toggle input{width:auto;margin:0;accent-color:var(--lime)}
-footer{text-align:center;padding:28px;color:#637067;font-size:11px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two-col,.run-layout{grid-template-columns:1fr}.hero-mark{display:none}}
-@media(max-width:520px){.app{padding:13px}.hero{padding:21px}.card{padding:15px}.stat-value{font-size:24px}#map{height:330px}.timer{font-size:38px}}
+.map-chip{
+  position:absolute;z-index:3;top:13px;left:13px;
+  background:#080d0bdc;border:1px solid #344237;
+  padding:9px 12px;border-radius:9px;font-size:10px;
+  color:var(--green);letter-spacing:1.2px;font-weight:800;
+  pointer-events:none;
+}
+.map-center{
+  position:absolute;z-index:4;right:13px;bottom:15px;
+  background:#111a13;border:1px solid #40533b;color:var(--green);
+  width:43px;height:43px;border-radius:12px;font-size:20px;
+}
+.run-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.run-stat{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:13px}
+.run-stat strong{display:block;font-size:25px;margin-top:8px}
+.run-stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.run-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.run-controls .btn:first-child{grid-column:span 2}
+.field{margin:17px 0}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.field input,.field select{
+  width:100%;padding:14px;background:#0b100d;border:1px solid var(--line);
+  color:var(--white);border-radius:10px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.history-item{
+  display:flex;justify-content:space-between;align-items:center;gap:15px;
+  padding:17px 0;border-bottom:1px solid var(--line);
+}
+.history-item:last-child{border:0}
+.history-item strong{display:block;margin-bottom:5px}
+.history-item small{color:var(--muted)}
+.empty{padding:35px 10px;text-align:center;color:var(--muted)}
+.nav{
+  position:fixed;z-index:10;bottom:0;left:0;right:0;
+  background:#090d0bf2;border-top:1px solid var(--line);
+  display:flex;justify-content:center;gap:clamp(8px,4vw,48px);
+  padding:12px 8px max(12px,env(safe-area-inset-bottom));
+  backdrop-filter:blur(18px);
+}
+.nav button{
+  background:none;border:0;color:#778178;padding:7px 12px;
+  font-size:11px;font-weight:700;min-width:55px;
+}
+.nav button.active{color:var(--green)}
+.nav .nav-icon{display:block;font-size:19px;margin-bottom:5px}
+.location-modal{
+  position:fixed;inset:0;z-index:50;background:#050806f5;
+  display:flex;align-items:center;justify-content:center;padding:22px;
+}
+.location-box{
+  width:100%;max-width:420px;background:#111713;border:1px solid #344332;
+  border-radius:23px;padding:30px;text-align:center;
+  box-shadow:0 20px 90px #000b;
+}
+.location-symbol{
+  width:65px;height:65px;margin:0 auto 20px;border-radius:20px;
+  display:grid;place-items:center;background:#b7ff3517;
+  color:var(--green);font-size:30px;border:1px solid #b7ff3540;
+}
+.location-box h2{font-size:25px;letter-spacing:-1px}
+.location-box p{font-size:13px}
+.location-box .btn{margin-top:12px}
+.location-later{background:none;border:0;color:var(--muted);padding:14px}
+.notice{font-size:12px;color:var(--muted);margin-top:12px;min-height:18px}
+.pulse{
+  width:18px;height:18px;border-radius:50%;background:var(--green);
+  border:3px solid #eaffc4;box-shadow:0 0 0 7px #b7ff3530,0 0 20px var(--green);
+}
+.maplibregl-ctrl-group{background:#111!important;border:1px solid #39443b!important}
+.maplibregl-ctrl button{filter:invert(1)}
+.maplibregl-ctrl-attrib{background:#101510c9!important;color:#aaa!important}
+.maplibregl-ctrl-attrib a{color:#b7ff35!important}
+@media(max-width:700px){
+  .app{padding:0 15px 105px}
+  header{height:70px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  .stat{padding:15px}
+  #map{height:340px}
+  .run-stat{padding:12px}
+  .run-stat strong{font-size:21px}
+  .page{padding-top:23px}
+}
 </style>
 </head>
 
 <body>
 <div class="app">
 <header>
- <div><div class="logo">PACE<span>ON</span></div><div class="tagline">FIND YOUR PACE.</div></div>
- <div class="header-right"><span class="status">● PERFORMANCE MODE</span><div class="avatar" id="headerAvatar">P</div></div>
+  <div class="logo">PACE<span>ON</span></div>
+  <div class="header-right">
+    <span class="status-dot"></span>
+    <span class="small-label">FIND YOUR PACE</span>
+  </div>
 </header>
 
-<nav>
- <button class="active" data-page="dashboard">Dashboard</button>
- <button data-page="training">Training</button>
- <button data-page="run">GPS Run</button>
- <button data-page="history">Geschiedenis</button>
- <button data-page="profile">Instellingen</button>
-</nav>
-
-<main>
+<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <div class="hero">
-  <div><div class="eyebrow">YOUR RUNNING JOURNEY</div><h1>Find your <span>pace.</span></h1><p id="welcome">Elke stap brengt je dichter bij je doel.</p>
-   <div class="actions"><button class="btn" onclick="showPage('run')">Start een run ↗</button><button class="btn secondary" onclick="showPage('training')">Training bekijken</button></div>
-  </div><div class="hero-mark">RUN.</div>
- </div>
- <div class="grid">
-  <div class="card"><div class="stat-label">TOTALE AFSTAND</div><div class="stat-value" id="totalDistance">0.0 <small>km</small></div><div class="stat-note">Elke kilometer telt</div></div>
-  <div class="card"><div class="stat-label">TOTALE RUNS</div><div class="stat-value" id="totalRuns">0</div><div class="stat-note">Jouw prestaties</div></div>
-  <div class="card"><div class="stat-label">DEZE WEEK</div><div class="stat-value" id="weekDistance">0.0 <small>km</small></div><div class="stat-note">Weekafstand</div></div>
-  <div class="card"><div class="stat-label">GEMIDDELD TEMPO</div><div class="stat-value" id="avgPace">--:--</div><div class="stat-note">Min/km</div></div>
- </div>
- <div class="two-col">
-  <div class="card"><h2>Jouw weekdoel</h2><div class="stat-value"><span id="goalProgress">0.0</span> <small>/ <span id="goalTarget">15</span> km</small></div><div class="progress"><div id="goalBar"></div></div><p id="goalMessage">Stel je weekdoel in bij Instellingen.</p><button class="btn secondary" onclick="showPage('profile')">Doel aanpassen</button></div>
-  <div class="card"><h2>Laatste run</h2><div id="latest" class="empty">Je eerste run begint hier.</div></div>
- </div>
-</section>
-
-<section class="page" id="training">
- <div class="eyebrow">TRAIN SMARTER</div><h1>Training center</h1><p>Een schema dat past bij jouw niveau.</p>
- <div class="two-col">
-  <div class="card"><h2>Jouw weekplanning</h2><p id="planIntro">Kies je niveau bij Instellingen.</p><div id="trainingPlan"></div></div>
-  <div class="card"><h2>Training tips</h2>
-   <div class="training-item"><b>01 — Consistentie</b><p>Regelmatig rustig lopen helpt je conditie opbouwen.</p></div>
-   <div class="training-item"><b>02 — Herstel</b><p>Rustdagen zijn onderdeel van je trainingsplan.</p></div>
-   <div class="training-item"><b>03 — Bouw rustig op</b><p>Verhoog je afstand geleidelijk en luister naar je lichaam.</p></div>
+  <div class="hero">
+    <div class="eyebrow">YOUR RUNNING SPACE</div>
+    <h1>Blijf in beweging<span class="green">.</span></h1>
+    <p>Elke kilometer brengt je dichter bij je doel. Bouw aan je ritme, stap voor stap.</p>
   </div>
- </div>
+
+  <div class="grid">
+    <div class="stat">
+      <div class="small-label">TOTALE AFSTAND</div>
+      <div class="number" id="totalDistance">0.00</div>
+      <div class="caption">kilometer</div>
+    </div>
+    <div class="stat">
+      <div class="small-label">WORKOUTS</div>
+      <div class="number" id="totalRuns">0</div>
+      <div class="caption">voltooide runs</div>
+    </div>
+    <div class="stat">
+      <div class="small-label">DEZE WEEK</div>
+      <div class="number" id="weekDistance">0.00</div>
+      <div class="caption">kilometer</div>
+    </div>
+    <div class="stat">
+      <div class="small-label">GEM. TEMPO</div>
+      <div class="number" id="averagePace">--:--</div>
+      <div class="caption">min/km</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-head" style="margin-top:0">
+      <div>
+        <div class="eyebrow">WEEKLY TARGET</div>
+        <h2 style="margin:7px 0 0">Jouw weekdoel</h2>
+      </div>
+      <strong class="green" id="goalNumbers">0 / 15 km</strong>
+    </div>
+    <div class="progress"><span id="goalProgress"></span></div>
+    <div class="small-label" id="goalMessage">Elke stap telt.</div>
+  </div>
+
+  <div class="section-head">
+    <h2>Ready to run?</h2>
+    <span class="eyebrow">PACEON TRACKER</span>
+  </div>
+  <div class="panel">
+    <p style="margin-top:0">Start een nieuwe run en laat PACEON je afstand, tempo en route bijhouden.</p>
+    <button class="btn full" onclick="showPage('run')">START RUNNING ↗</button>
+  </div>
 </section>
 
+<!-- RUN -->
 <section class="page" id="run">
- <div class="eyebrow">LIVE GPS TRACKING</div><h1>Time to run.</h1><p>Sta buiten en geef PACEON toestemming voor je locatie.</p>
- <div class="run-layout">
-  <div class="card">
-   <div class="map-wrap"><div class="map-label">● PACEON DARK MAP</div><div id="map"></div></div>
-   <div class="actions">
-    <button class="btn" id="startBtn" onclick="startRun()">Start GPS run</button>
-    <button class="btn secondary" id="pauseBtn" onclick="pauseRun()" disabled>Pauze</button>
-    <button class="btn danger" id="finishBtn" onclick="finishRun()" disabled>Beëindigen</button>
-    <button class="btn secondary" onclick="centerMap()">Mijn locatie</button>
-   </div>
-   <p id="gpsStatus">GPS staat klaar.</p>
+  <div class="eyebrow">LIVE PERFORMANCE</div>
+  <h1>Jouw run<span class="green">.</span></h1>
+
+  <div class="map-wrap">
+    <div id="map"></div>
+    <div class="map-chip" id="mapStatus">GPS STANDBY</div>
+    <button class="map-center" onclick="centerMap()" title="Centreer locatie">◎</button>
   </div>
-  <div class="card">
-   <div class="eyebrow">YOUR LIVE PERFORMANCE</div><div class="timer" id="timer">00:00:00</div>
-   <div class="metrics">
-    <div class="metric"><span class="stat-label">AFSTAND</span><strong id="liveDistance">0.00 km</strong></div>
-    <div class="metric"><span class="stat-label">TEMPO</span><strong id="livePace">--:--</strong></div>
-    <div class="metric"><span class="stat-label">SNELHEID</span><strong id="liveSpeed">0.0</strong><small> km/u</small></div>
-    <div class="metric"><span class="stat-label">GPS-PUNTEN</span><strong id="pointCount">0</strong></div>
-   </div>
-   <p>Houd je scherm actief tijdens het lopen. GPS kan minder nauwkeurig zijn tussen hoge gebouwen.</p>
+
+  <div class="run-stats">
+    <div class="run-stat">
+      <span>Afstand · km</span>
+      <strong id="runDistance">0.00</strong>
+    </div>
+    <div class="run-stat">
+      <span>Tijd</span>
+      <strong id="runTime">00:00</strong>
+    </div>
+    <div class="run-stat">
+      <span>Tempo · min/km</span>
+      <strong id="runPace">--:--</strong>
+    </div>
   </div>
- </div>
+
+  <div class="run-controls">
+    <button class="btn full" id="startButton" onclick="startRun()">START RUN</button>
+    <button class="btn secondary" id="pauseButton" onclick="pauseRun()" disabled>PAUZE</button>
+    <button class="btn danger" id="stopButton" onclick="stopRun()" disabled>STOP & OPSLAAN</button>
+  </div>
+  <div class="notice" id="runNotice">Sta locatie toe om je route te kunnen volgen.</div>
 </section>
 
+<!-- TRAINING -->
+<section class="page" id="training">
+  <div class="eyebrow">TRAIN SMARTER</div>
+  <h1>Trainingsplan<span class="green">.</span></h1>
+  <p>Een eenvoudig weekschema om rustig en consistent op te bouwen.</p>
+
+  <div class="panel">
+    <div class="field">
+      <label>Jouw niveau</label>
+      <select id="levelSelect" onchange="saveSettings()">
+        <option value="Beginner">Beginner</option>
+        <option value="Gemiddeld">Gemiddeld</option>
+        <option value="Gevorderd">Gevorderd</option>
+      </select>
+    </div>
+    <div class="small-label">JOUW WEEKSCHEMA</div>
+  </div>
+  <div id="trainingPlan" style="margin-top:14px"></div>
+</section>
+
+<!-- HISTORY -->
 <section class="page" id="history">
- <div class="eyebrow">YOUR PROGRESS</div><h1>Run history</h1><p>Al jouw opgeslagen hardloopsessies.</p>
- <div class="card"><div id="historyList" class="list"></div></div>
+  <div class="eyebrow">YOUR PROGRESS</div>
+  <h1>Hardloopgeschiedenis<span class="green">.</span></h1>
+  <p>Al jouw opgeslagen runs op één plek.</p>
+  <div class="panel" id="historyList"></div>
 </section>
 
-<section class="page" id="profile">
- <div class="eyebrow">PERSONAL SETTINGS</div><h1>Instellingen</h1>
- <div class="two-col">
-  <div class="card">
-   <div class="profile-head"><div class="profile-avatar" id="profileAvatar">P</div><div><h2 id="profileTitle">Runner</h2><span class="stat-label">PACEON ATHLETE</span></div></div>
-   <label for="nameInput">Naam</label><input id="nameInput" placeholder="Jouw naam">
-   <label for="levelSelect">Trainingsniveau</label>
-   <select id="levelSelect"><option>Beginner</option><option>Gemiddeld</option><option>Gevorderd</option></select>
-   <label for="challengeSelect">Persoonlijke uitdaging</label>
-   <select id="challengeSelect"><option>5 km</option><option>10 km</option><option>Halve marathon</option><option>Marathon</option></select>
-   <label for="goalInput">Weekdoel in kilometers</label><input id="goalInput" type="number" min="1" max="300" step="0.5">
-   <button class="btn" onclick="saveSettings()">Instellingen opslaan</button><p id="settingsMessage"></p>
+<!-- SETTINGS -->
+<section class="page" id="settings">
+  <div class="eyebrow">PERSONALIZE YOUR PACE</div>
+  <h1>Instellingen<span class="green">.</span></h1>
+
+  <div class="panel">
+    <h2>Jouw profiel</h2>
+    <div class="field">
+      <label>Naam</label>
+      <input id="nameInput" type="text" maxlength="30" placeholder="Jouw naam">
+    </div>
+    <div class="field">
+      <label>Wekelijks afstandsdoel (km)</label>
+      <input id="goalInput" type="number" min="1" max="200" value="15">
+    </div>
+    <div class="field">
+      <label>Trainingsniveau</label>
+      <select id="settingsLevel">
+        <option>Beginner</option>
+        <option>Gemiddeld</option>
+        <option>Gevorderd</option>
+      </select>
+    </div>
+    <button class="btn full" onclick="saveProfile()">INSTELLINGEN OPSLAAN</button>
+    <div class="notice" id="settingsNotice"></div>
   </div>
-  <div class="card">
-   <h2>GPS & kaart</h2>
-   <div class="setting-row"><label class="toggle"><input id="followToggle" type="checkbox" checked> Automatisch mijn locatie volgen</label><p>De kaart beweegt tijdens het hardlopen met je mee.</p></div>
-   <div class="setting-row"><label class="toggle"><input id="autoCenterToggle" type="checkbox" checked> Automatisch inzoomen bij GPS-start</label><p>De kaart zoomt in zodra je locatie gevonden is.</p></div>
-   <div class="setting-row"><b>Kaartstijl</b><p>Zwart-groene kaart met limegroene route en locatiepunt.</p></div>
-   <div class="setting-row"><b>Opslag</b><p>Je runs worden op dit apparaat bewaard. Online synchronisatie is nog niet aangesloten.</p></div>
+
+  <div class="panel" style="margin-top:14px">
+    <h2>Locatie</h2>
+    <p>PACEON gebruikt je locatie om je route en afstand tijdens het hardlopen bij te houden.</p>
+    <button class="btn secondary full" onclick="requestLocation()">LOCATIE TOESTAAN / OPNIEUW PROBEREN</button>
+    <div class="notice" id="locationStatus">Locatie nog niet gecontroleerd.</div>
   </div>
- </div>
+
+  <div class="panel" style="margin-top:14px">
+    <h2>Jouw gegevens</h2>
+    <p>Je runs en instellingen worden lokaal op dit apparaat bewaard.</p>
+    <button class="btn danger full" onclick="clearData()">VERWIJDER ALLE GEGEVENS</button>
+  </div>
 </section>
-</main>
-<footer>PACEON · FIND YOUR PACE. · KEEP MOVING.</footer>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<nav class="nav">
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="nav-icon">⌂</span>Home</button>
+  <button data-page="run" onclick="showPage('run')"><span class="nav-icon">◉</span>Run</button>
+  <button data-page="training" onclick="showPage('training')"><span class="nav-icon">↗</span>Training</button>
+  <button data-page="history" onclick="showPage('history')"><span class="nav-icon">▤</span>Geschiedenis</button>
+  <button data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙</span>Instellingen</button>
+</nav>
+
+<!-- LOCATION INTRO -->
+<div class="location-modal" id="locationModal">
+  <div class="location-box">
+    <div class="location-symbol">◎</div>
+    <div class="eyebrow">WELCOME TO PACEON</div>
+    <h2>Jouw route begint hier<span class="green">.</span></h2>
+    <p>Geef PACEON toestemming om je locatie te gebruiken. Zo kunnen we tijdens je run je route, afstand en tempo bijhouden.</p>
+    <button class="btn full" onclick="requestLocation()">LOCATIE TOESTAAN</button>
+    <button class="location-later" onclick="closeLocationModal()">Later</button>
+    <div class="notice" id="permissionNotice"></div>
+  </div>
+</div>
+
 <script>
-const KEY="paceup_v6_data";
-let data={runs:[],goal:15,profile:{name:"Runner",level:"Beginner",challenge:"5 km"},settings:{follow:true,autoCenter:true}};
-function load(){
- try{
-  const old=JSON.parse(localStorage.getItem(KEY)||"{}");
-  if(Array.isArray(old.runs))data.runs=old.runs;
-  if(Number(old.goal)>0)data.goal=Number(old.goal);
-  if(old.profile)data.profile={...data.profile,...old.profile};
-  if(old.settings)data.settings={...data.settings,...old.settings};
- }catch(e){console.warn(e)}
- data.runs=data.runs.map(r=>({...r,distance:Number(r.distance)||0,duration:Number(r.duration)||0}));
-}
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function showPage(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- if(id==="run")setTimeout(initMap,150);
- if(id==="dashboard")renderDashboard();
- if(id==="history")renderHistory();
- if(id==="training")renderTraining();
-}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function fmtTime(n){
- n=Math.max(0,Math.floor(n));let h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;
- return [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
-}
-function pace(n){
- if(!isFinite(n)||n<=0)return "--:--";
- return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
-}
-function weekStart(){
- let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime();
-}
-function renderDashboard(){
- let total=data.runs.reduce((s,r)=>s+r.distance,0);
- let seconds=data.runs.reduce((s,r)=>s+r.duration,0);
- let weekly=data.runs.filter(r=>new Date(r.date).getTime()>=weekStart()).reduce((s,r)=>s+r.distance,0);
- document.getElementById("totalDistance").innerHTML=total.toFixed(1)+' <small>km</small>';
- document.getElementById("totalRuns").textContent=data.runs.length;
- document.getElementById("weekDistance").innerHTML=weekly.toFixed(1)+' <small>km</small>';
- document.getElementById("avgPace").textContent=total?pace(seconds/total):"--:--";
- document.getElementById("goalProgress").textContent=weekly.toFixed(1);
- document.getElementById("goalTarget").textContent=data.goal;
- document.getElementById("goalBar").style.width=Math.min(100,weekly/data.goal*100)+"%";
- document.getElementById("goalMessage").textContent=weekly>=data.goal?"Weekdoel behaald! Lekker bezig!":"Nog "+Math.max(0,data.goal-weekly).toFixed(1)+" km tot je doel.";
- let r=data.runs[0];
- document.getElementById("latest").innerHTML=r?`<b>${r.distance.toFixed(2)} km</b><p>${fmtTime(r.duration)} · ${pace(r.duration/r.distance)} min/km</p><small>${new Date(r.date).toLocaleDateString("nl-NL")}</small>`:"Je eerste run begint hier.";
- document.getElementById("welcome").textContent="Welkom terug, "+data.profile.name+". Elke stap brengt je dichter bij je doel.";
-}
-function renderHistory(){
- let el=document.getElementById("historyList");
- if(!data.runs.length){el.innerHTML='<div class="empty">Je hebt nog geen runs opgeslagen.</div>';return}
- el.innerHTML=data.runs.map((r,i)=>`<div class="run-row"><div><b>${r.distance.toFixed(2)} km</b><small>${new Date(r.date).toLocaleString("nl-NL")} · ${fmtTime(r.duration)} · ${pace(r.duration/r.distance)} min/km</small></div><button class="btn danger" onclick="deleteRun(${i})">Verwijderen</button></div>`).join("");
-}
-function deleteRun(i){
- if(!confirm("Deze run verwijderen?"))return;
- data.runs.splice(i,1);save();renderHistory();renderDashboard();
-}
-function renderTraining(){
- let plans={
- "Beginner":[["Maandag","Rustdag"],["Dinsdag","20 minuten rustig hardlopen of wandelen"],["Woensdag","Rustdag"],["Donderdag","20 minuten rustig hardlopen"],["Vrijdag","Rustdag"],["Zaterdag","25 minuten rustig bewegen"],["Zondag","Herstel en wandelen"]],
- "Gemiddeld":[["Maandag","Rustdag"],["Dinsdag","30 minuten rustig hardlopen"],["Woensdag","Kracht en stabiliteit"],["Donderdag","25 minuten met korte versnellingen"],["Vrijdag","Rustdag"],["Zaterdag","45 minuten rustige duurloop"],["Zondag","Herstel"]],
- "Gevorderd":[["Maandag","Rust of herstel"],["Dinsdag","Intervaltraining"],["Woensdag","45 minuten rustig hardlopen"],["Donderdag","Tempotraining"],["Vrijdag","Rustdag"],["Zaterdag","Lange duurloop"],["Zondag","Herstelrun of rust"]]
- };
- let level=data.profile.level;
- document.getElementById("planIntro").textContent="Jouw schema voor niveau: "+level;
- document.getElementById("trainingPlan").innerHTML=plans[level].map(x=>`<div class="training-item"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("");
-}
-function renderProfile(){
- let p=data.profile,initial=(p.name||"P").charAt(0).toUpperCase();
- document.getElementById("nameInput").value=p.name;
- document.getElementById("levelSelect").value=p.level;
- document.getElementById("challengeSelect").value=p.challenge;
- document.getElementById("goalInput").value=data.goal;
- document.getElementById("profileTitle").textContent=p.name;
- document.getElementById("profileAvatar").textContent=initial;
- document.getElementById("headerAvatar").textContent=initial;
- document.getElementById("followToggle").checked=data.settings.follow;
- document.getElementById("autoCenterToggle").checked=data.settings.autoCenter;
-}
-function saveSettings(){
- let goal=Number(document.getElementById("goalInput").value);
- if(!goal||goal<1||goal>300){alert("Kies een weekdoel tussen 1 en 300 km.");return}
- data.goal=goal;
- data.profile.name=document.getElementById("nameInput").value.trim()||"Runner";
- data.profile.level=document.getElementById("levelSelect").value;
- data.profile.challenge=document.getElementById("challengeSelect").value;
- data.settings.follow=document.getElementById("followToggle").checked;
- data.settings.autoCenter=document.getElementById("autoCenterToggle").checked;
- save();renderProfile();renderDashboard();renderTraining();
- document.getElementById("settingsMessage").textContent="Instellingen opgeslagen!";
+/* --------------------------------
+   PACEON DATA
+--------------------------------- */
+const STORAGE_KEY = "paceon_v12_data";
+
+function defaultData(){
+  return {
+    name:"",
+    goal:15,
+    level:"Beginner",
+    runs:[]
+  };
 }
 
-// GPS & MAP
-let map=null,marker=null,line=null,watch=null,running=false,paused=false;
-let startedAt=0,elapsed=0,timer=null,distance=0,lastPoint=null,lastSpeed=0;
-let points=[];
-const icon=L.divIcon({className:"",html:'<div class="location-dot"></div>',iconSize:[20,20],iconAnchor:[10,10]});
+let data;
+try{
+  data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData();
+}catch(e){
+  data = defaultData();
+}
+if(!Array.isArray(data.runs)) data.runs = [];
+
+function saveData(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+}
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+  if(page==="run"){
+    initMap();
+    setTimeout(()=>{if(map)map.resize()},150);
+  }
+  if(page==="history")renderHistory();
+  if(page==="training")renderTraining();
+  if(page==="dashboard")renderDashboard();
+}
+
+/* --------------------------------
+   FORMAT HELPERS
+--------------------------------- */
+function formatTime(seconds){
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor((seconds%3600)/60);
+  const s=seconds%60;
+  if(h>0)return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function formatPace(secondsPerKm){
+  if(!isFinite(secondsPerKm)||secondsPerKm<=0)return "--:--";
+  const m=Math.floor(secondsPerKm/60);
+  const s=Math.floor(secondsPerKm%60);
+  return m+":"+String(s).padStart(2,"0");
+}
+function haversine(a,b){
+  const R=6371000;
+  const rad=x=>x*Math.PI/180;
+  const dLat=rad(b.lat-a.lat);
+  const dLon=rad(b.lng-a.lng);
+  const x=Math.sin(dLat/2)**2+
+    Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function startOfWeek(date){
+  const d=new Date(date);
+  const day=(d.getDay()+6)%7;
+  d.setDate(d.getDate()-day);
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+/* --------------------------------
+   DASHBOARD
+--------------------------------- */
+function renderDashboard(){
+  const total=data.runs.reduce((s,r)=>s+(Number(r.distance)||0),0);
+  const weekStart=startOfWeek(new Date());
+  const weekly=data.runs.filter(r=>new Date(r.date)>=weekStart)
+    .reduce((s,r)=>s+(Number(r.distance)||0),0);
+  const seconds=data.runs.reduce((s,r)=>s+(Number(r.duration)||0),0);
+  const pace=total>0?seconds/total:0;
+
+  document.getElementById("totalDistance").textContent=total.toFixed(2);
+  document.getElementById("totalRuns").textContent=data.runs.length;
+  document.getElementById("weekDistance").textContent=weekly.toFixed(2);
+  document.getElementById("averagePace").textContent=formatPace(pace);
+
+  const goal=Math.max(1,Number(data.goal)||15);
+  const percent=Math.min(100,(weekly/goal)*100);
+  document.getElementById("goalNumbers").textContent=weekly.toFixed(1)+" / "+goal+" km";
+  document.getElementById("goalProgress").style.width=percent+"%";
+  document.getElementById("goalMessage").textContent=
+    weekly>=goal?"Weekdoel behaald. Lekker bezig!":
+    (goal-weekly).toFixed(1)+" km te gaan tot je weekdoel.";
+}
+
+/* --------------------------------
+   MAP — OPENFREEMAP + MAPLIBRE
+--------------------------------- */
+let map=null;
+let userMarker=null;
+let mapReady=false;
+let routeCoordinates=[];
+
 function initMap(){
- if(map){setTimeout(()=>map.invalidateSize(),100);return}
- map=L.map("map").setView([52.1,5.1],6);
- L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  maxZoom:19,attribution:"&copy; OpenStreetMap contributors"
- }).addTo(map);
- line=L.polyline([],{color:"#b6ff35",weight:5,opacity:.95,lineCap:"round"}).addTo(map);
- setTimeout(()=>map.invalidateSize(),200);
+  if(map)return;
+  if(typeof maplibregl==="undefined"){
+    document.getElementById("mapStatus").textContent="KAART KON NIET LADEN";
+    return;
+  }
+
+  map=new maplibregl.Map({
+    container:"map",
+    style:"https://tiles.openfreemap.org/styles/dark",
+    center:[5.2913,51.6978],
+    zoom:12,
+    attributionControl:true
+  });
+
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+
+  map.on("load",()=>{
+    mapReady=true;
+
+    map.addSource("paceon-route",{
+      type:"geojson",
+      data:{
+        type:"Feature",
+        geometry:{type:"LineString",coordinates:[]}
+      }
+    });
+
+    map.addLayer({
+      id:"paceon-route-glow",
+      type:"line",
+      source:"paceon-route",
+      layout:{"line-cap":"round","line-join":"round"},
+      paint:{
+        "line-color":"#b7ff35",
+        "line-width":10,
+        "line-blur":5,
+        "line-opacity":0.35
+      }
+    });
+
+    map.addLayer({
+      id:"paceon-route-line",
+      type:"line",
+      source:"paceon-route",
+      layout:{"line-cap":"round","line-join":"round"},
+      paint:{
+        "line-color":"#b7ff35",
+        "line-width":4,
+        "line-opacity":1
+      }
+    });
+
+    updateRouteOnMap();
+    document.getElementById("mapStatus").textContent=
+      currentPosition?"GPS READY":"MAP READY";
+  });
+
+  map.on("error",()=>{
+    document.getElementById("mapStatus").textContent="MAP VERBINDING CONTROLEREN";
+  });
 }
-function status(s){document.getElementById("gpsStatus").textContent=s}
-function locate(){
- if(!navigator.geolocation){status("GPS wordt niet ondersteund.");return}
- status("Je locatie wordt gezocht...");
- navigator.geolocation.getCurrentPosition(pos=>{
-  const ll=[pos.coords.latitude,pos.coords.longitude];
-  if(!marker)marker=L.marker(ll,{icon}).addTo(map);else marker.setLatLng(ll);
-  map.setView(ll,17);status("Locatie gevonden. Je kunt starten!");
- },()=>status("Locatie niet gevonden. Controleer je locatietoestemming."),{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+
+function updateRouteOnMap(){
+  if(!mapReady||!map||!map.getSource("paceon-route"))return;
+  map.getSource("paceon-route").setData({
+    type:"Feature",
+    geometry:{
+      type:"LineString",
+      coordinates:routeCoordinates
+    }
+  });
 }
-function centerMap(){if(!map)return;if(marker)map.setView(marker.getLatLng(),17);else locate()}
-function meters(a,b){
- const R=6371000,rad=x=>x*Math.PI/180;
- const d1=rad(b.lat-a.lat),d2=rad(b.lon-a.lon);
- const x=Math.sin(d1/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(d2/2)**2;
- return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+
+function setUserMarker(lat,lng){
+  const coords=[lng,lat];
+  if(!userMarker){
+    const el=document.createElement("div");
+    el.className="pulse";
+    userMarker=new maplibregl.Marker({element:el})
+      .setLngLat(coords).addTo(map);
+  }else{
+    userMarker.setLngLat(coords);
+  }
 }
+
+function centerMap(){
+  if(!map)return;
+  if(currentPosition){
+    map.flyTo({
+      center:[currentPosition.lng,currentPosition.lat],
+      zoom:16,
+      speed:1.2
+    });
+  }else{
+    requestLocation();
+  }
+}
+
+/* --------------------------------
+   LOCATION PERMISSION
+--------------------------------- */
+let currentPosition=null;
+let watchId=null;
+
+function closeLocationModal(){
+  document.getElementById("locationModal").style.display="none";
+}
+
+function requestLocation(){
+  const notice=document.getElementById("permissionNotice");
+  const status=document.getElementById("locationStatus");
+
+  if(!navigator.geolocation){
+    notice.textContent="Locatie wordt niet ondersteund door deze browser.";
+    status.textContent=notice.textContent;
+    return;
+  }
+
+  notice.textContent="Locatie wordt opgevraagd...";
+  status.textContent="Wachten op toestemming...";
+
+  navigator.geolocation.getCurrentPosition(
+    position=>{
+      const c={
+        lat:position.coords.latitude,
+        lng:position.coords.longitude,
+        accuracy:position.coords.accuracy
+      };
+      currentPosition=c;
+      notice.textContent="Locatie succesvol gevonden!";
+      status.textContent="Locatie is beschikbaar.";
+      initMap();
+
+      if(map){
+        map.once("load",()=>{
+          map.flyTo({center:[c.lng,c.lat],zoom:16});
+          setUserMarker(c.lat,c.lng);
+        });
+        if(mapReady){
+          map.flyTo({center:[c.lng,c.lat],zoom:16});
+          setUserMarker(c.lat,c.lng);
+        }
+      }
+      document.getElementById("mapStatus").textContent="GPS READY";
+      setTimeout(closeLocationModal,700);
+    },
+    error=>{
+      let message="Locatie kon niet worden opgehaald.";
+      if(error.code===1)message="Locatietoestemming geweigerd. Pas dit aan in je browserinstellingen.";
+      if(error.code===2)message="Je locatie is momenteel niet beschikbaar.";
+      if(error.code===3)message="Het ophalen van je locatie duurde te lang.";
+      notice.textContent=message;
+      status.textContent=message;
+      document.getElementById("runNotice").textContent=message;
+    },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+  );
+}
+
+/* --------------------------------
+   RUN TRACKING
+--------------------------------- */
+let runActive=false;
+let runPaused=false;
+let runSeconds=0;
+let runDistanceMeters=0;
+let timerInterval=null;
+let lastPoint=null;
+let runStartDate=null;
+let acceptedPoints=0;
+
+function updateRunDisplay(){
+  const km=runDistanceMeters/1000;
+  document.getElementById("runDistance").textContent=km.toFixed(2);
+  document.getElementById("runTime").textContent=formatTime(runSeconds);
+  document.getElementById("runPace").textContent=
+    km>0.02?formatPace(runSeconds/km):"--:--";
+}
+
 function startRun(){
- if(!navigator.geolocation){status("GPS wordt niet ondersteund.");return}
- if(running)return;
- if(!paused){
-  distance=0;elapsed=0;points=[];lastPoint=null;lastSpeed=0;line.setLatLngs([]);
-  document.getElementById("pointCount").textContent="0";
- }
- running=true;paused=false;startedAt=Date.now();
- document.getElementById("startBtn").disabled=true;
- document.getElementById("startBtn").textContent="Start GPS run";
- document.getElementById("pauseBtn").disabled=false;
- document.getElementById("finishBtn").disabled=false;
- status("GPS actief — veel plezier met je run!");
- timer=setInterval(updateTimer,500);
- watch=navigator.geolocation.watchPosition(onPosition,gpsError,{enableHighAccuracy:true,maximumAge:1000,timeout:15000});
+  if(!navigator.geolocation){
+    document.getElementById("runNotice").textContent="GPS wordt niet ondersteund.";
+    return;
+  }
+  if(runActive&&!runPaused)return;
+
+  if(!runActive){
+    routeCoordinates=[];
+    runDistanceMeters=0;
+    runSeconds=0;
+    acceptedPoints=0;
+    lastPoint=null;
+    runStartDate=new Date().toISOString();
+    if(mapReady)updateRouteOnMap();
+  }
+
+  runActive=true;
+  runPaused=false;
+
+  document.getElementById("startButton").disabled=true;
+  document.getElementById("pauseButton").disabled=false;
+  document.getElementById("stopButton").disabled=false;
+  document.getElementById("pauseButton").textContent="PAUZE";
+  document.getElementById("runNotice").textContent="GPS actief. Veel succes!";
+  document.getElementById("mapStatus").textContent="TRACKING LIVE";
+
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(runActive&&!runPaused){
+      runSeconds++;
+      updateRunDisplay();
+    }
+  },1000);
+
+  if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+  watchId=navigator.geolocation.watchPosition(
+    onGPSPosition,
+    onGPSError,
+    {enableHighAccuracy:true,maximumAge:1000,timeout:15000}
+  );
 }
-function onPosition(pos){
- if(!running)return;
- let c=pos.coords;
- let p={lat:c.latitude,lon:c.longitude,accuracy:c.accuracy||100,time:pos.timestamp||Date.now()};
- if(p.accuracy>35)return;
- if(!lastPoint){
-  lastPoint=p;addPoint(p);return;
- }
- let gap=meters(lastPoint,p),secs=Math.max(.5,(p.time-lastPoint.time)/1000),speed=gap/secs;
- // Sla GPS-ruis en onmogelijke sprongen over.
- if(gap<Math.max(3,Math.min(8,(p.accuracy+lastPoint.accuracy)*.18)))return;
- if(speed>7.5)return;
- distance+=gap;lastPoint=p;lastSpeed=speed;
- addPoint(p);updateMetrics();
+
+function onGPSPosition(position){
+  const c=position.coords;
+  const point={
+    lat:c.latitude,
+    lng:c.longitude,
+    accuracy:c.accuracy||999,
+    timestamp:position.timestamp
+  };
+
+  currentPosition=point;
+  setUserMarker(point.lat,point.lng);
+
+  if(!runActive||runPaused)return;
+
+  // Slechte GPS-metingen overslaan.
+  if(point.accuracy>30){
+    document.getElementById("runNotice").textContent="GPS-signaal zwak. Wachten op betere meting...";
+    return;
+  }
+
+  if(!lastPoint){
+    lastPoint=point;
+    routeCoordinates.push([point.lng,point.lat]);
+    if(map){
+      map.flyTo({center:[point.lng,point.lat],zoom:16});
+    }
+    updateRouteOnMap();
+    return;
+  }
+
+  const distance=haversine(lastPoint,point);
+  const timeDiff=Math.max(1,(point.timestamp-lastPoint.timestamp)/1000);
+  const speed=distance/timeDiff;
+
+  // GPS-sprongen en onwaarschijnlijke snelheden filteren.
+  if(distance<3)return;
+  if(speed>6.5){
+    document.getElementById("runNotice").textContent="GPS-sprong genegeerd. Signaal wordt bijgewerkt...";
+    return;
+  }
+
+  runDistanceMeters+=distance;
+  lastPoint=point;
+  acceptedPoints++;
+  routeCoordinates.push([point.lng,point.lat]);
+
+  updateRouteOnMap();
+  updateRunDisplay();
+
+  const follow=document.getElementById("settings");
+  // Tijdens de run de kaart op de gebruiker houden.
+  if(map&&map.getZoom()>=14){
+    map.easeTo({
+      center:[point.lng,point.lat],
+      duration:500,
+      essential:true
+    });
+  }
+
+  document.getElementById("runNotice").textContent="GPS actief · nauwkeurigheid "+Math.round(point.accuracy)+" m";
 }
-function addPoint(p){
- points.push([p.lat,p.lon]);line.setLatLngs(points);
- if(!marker)marker=L.marker([p.lat,p.lon],{icon}).addTo(map);else marker.setLatLng([p.lat,p.lon]);
- if(points.length===1&&data.settings.autoCenter)map.setView([p.lat,p.lon],17);
- else if(data.settings.follow)map.panTo([p.lat,p.lon],{animate:true,duration:.4});
- document.getElementById("pointCount").textContent=points.length;
+
+function onGPSError(error){
+  let msg="GPS-fout. Controleer je locatie-instellingen.";
+  if(error.code===1)msg="Locatietoestemming geweigerd. Geef PACEON toegang tot je locatie.";
+  document.getElementById("runNotice").textContent=msg;
 }
-function gpsError(e){
- if(e.code===1)status("Locatietoegang geweigerd. Geef PACEON toestemming.");
- else if(e.code===2)status("GPS-signaal niet beschikbaar. Probeer buiten opnieuw.");
- else status("GPS reageert niet. Probeer opnieuw.");
-}
-function secondsElapsed(){return elapsed+(running?(Date.now()-startedAt)/1000:0)}
-function updateTimer(){document.getElementById("timer").textContent=fmtTime(secondsElapsed());updateMetrics()}
-function updateMetrics(){
- let km=distance/1000,s=secondsElapsed();
- document.getElementById("liveDistance").textContent=km.toFixed(2)+" km";
- document.getElementById("livePace").textContent=km>.02?pace(s/km):"--:--";
- document.getElementById("liveSpeed").textContent=(lastSpeed*3.6).toFixed(1);
-}
+
 function pauseRun(){
- if(!running)return;
- elapsed+=Date.now()-startedAt;running=false;paused=true;
- if(watch!==null)navigator.geolocation.clearWatch(watch);
- watch=null;clearInterval(timer);
- document.getElementById("startBtn").disabled=false;
- document.getElementById("startBtn").textContent="Hervatten";
- document.getElementById("pauseBtn").disabled=true;
- status("Run gepauzeerd.");
+  if(!runActive)return;
+
+  if(!runPaused){
+    runPaused=true;
+    document.getElementById("pauseButton").textContent="VERDER";
+    document.getElementById("runNotice").textContent="Run gepauzeerd.";
+    document.getElementById("mapStatus").textContent="PAUSED";
+  }else{
+    runPaused=false;
+    document.getElementById("pauseButton").textContent="PAUZE";
+    document.getElementById("runNotice").textContent="Run hervat.";
+    document.getElementById("mapStatus").textContent="TRACKING LIVE";
+    lastPoint=null;
+  }
 }
-function finishRun(){
- if(!running&&!paused)return;
- if(running)elapsed+=Date.now()-startedAt;
- running=false;paused=false;
- if(watch!==null)navigator.geolocation.clearWatch(watch);
- watch=null;clearInterval(timer);
- let duration=Math.round(elapsed/1000),km=distance/1000;
- if(km>=.01&&duration>0){
-  data.runs.unshift({distance:Number(km.toFixed(3)),duration,date:new Date().toISOString(),route:points});
-  save();alert("Run opgeslagen! "+km.toFixed(2)+" km. Lekker bezig!");
- }else alert("Er is nog niet genoeg afstand gemeten om deze run op te slaan.");
- resetRun();renderDashboard();renderHistory();
+
+function stopRun(){
+  if(!runActive)return;
+  const km=runDistanceMeters/1000;
+
+  runActive=false;
+  runPaused=false;
+  clearInterval(timerInterval);
+
+  if(watchId!==null){
+    navigator.geolocation.clearWatch(watchId);
+    watchId=null;
+  }
+
+  if(km>=0.02&&runSeconds>=10){
+    data.runs.unshift({
+      id:Date.now(),
+      date:new Date().toISOString(),
+      distance:Number(km.toFixed(3)),
+      duration:runSeconds,
+      points:routeCoordinates.length
+    });
+    saveData();
+    document.getElementById("runNotice").textContent="Run opgeslagen. Goed gedaan!";
+  }else{
+    document.getElementById("runNotice").textContent="Run te kort om op te slaan.";
+  }
+
+  document.getElementById("startButton").disabled=false;
+  document.getElementById("startButton").textContent="NIEUWE RUN";
+  document.getElementById("pauseButton").disabled=true;
+  document.getElementById("stopButton").disabled=true;
+  document.getElementById("pauseButton").textContent="PAUZE";
+  document.getElementById("mapStatus").textContent="GPS STANDBY";
+
+  renderDashboard();
+  renderHistory();
 }
-function resetRun(){
- elapsed=0;distance=0;points=[];lastPoint=null;lastSpeed=0;
- document.getElementById("timer").textContent="00:00:00";
- document.getElementById("liveDistance").textContent="0.00 km";
- document.getElementById("livePace").textContent="--:--";
- document.getElementById("liveSpeed").textContent="0.0";
- document.getElementById("pointCount").textContent="0";
- document.getElementById("startBtn").disabled=false;
- document.getElementById("startBtn").textContent="Start GPS run";
- document.getElementById("pauseBtn").disabled=true;
- document.getElementById("finishBtn").disabled=true;
- if(line)line.setLatLngs([]);
- status("Run afgerond. Klaar voor je volgende uitdaging!");
+
+/* --------------------------------
+   TRAINING PLAN
+--------------------------------- */
+const plans={
+  Beginner:[
+    ["MAANDAG","Rustdag","Herstel en ontspanning."],
+    ["DINSDAG","20 min rustig hardlopen","Wissel hardlopen af met wandelen als dat nodig is."],
+    ["WOENSDAG","Rustdag","Geef je lichaam tijd om te herstellen."],
+    ["DONDERDAG","25 min rustig hardlopen","Focus op een comfortabel tempo."],
+    ["VRIJDAG","Rustdag","Rustig aan."],
+    ["ZATERDAG","30 min wandelen of rustig joggen","Bouw rustig je conditie op."],
+    ["ZONDAG","Rustdag","Klaar voor een nieuwe week."]
+  ],
+  Gemiddeld:[
+    ["MAANDAG","Rustdag","Herstel."],
+    ["DINSDAG","30 min rustige duurloop","Comfortabel tempo."],
+    ["WOENSDAG","20 min kracht of wandelen","Werk aan stabiliteit."],
+    ["DONDERDAG","25 min tempotraining","Een paar korte snellere stukken."],
+    ["VRIJDAG","Rustdag","Herstel."],
+    ["ZATERDAG","40 min rustige duurloop","Bouw je uithoudingsvermogen op."],
+    ["ZONDAG","Rust of wandelen","Luister naar je lichaam."]
+  ],
+  Gevorderd:[
+    ["MAANDAG","Rust of herstel","Neem voldoende rust."],
+    ["DINSDAG","Intervaltraining","Bijvoorbeeld 6 korte versnellingen."],
+    ["WOENSDAG","40 min rustige duurloop","Blijf ontspannen lopen."],
+    ["DONDERDAG","Krachttraining","Core en benen."],
+    ["VRIJDAG","Tempo run","Loop gecontroleerd stevig."],
+    ["ZATERDAG","Rustdag","Herstel."],
+    ["ZONDAG","Lange duurloop","Rustig tempo, geleidelijk opbouwen."]
+  ]
+};
+
+function renderTraining(){
+  const level=data.level||"Beginner";
+  document.getElementById("levelSelect").value=level;
+  const container=document.getElementById("trainingPlan");
+  container.innerHTML="";
+  plans[level].forEach(day=>{
+    const el=document.createElement("div");
+    el.className="plan-card";
+    const tag=document.createElement("div");
+    tag.className="plan-day";
+    tag.textContent=day[0];
+    const title=document.createElement("h3");
+    title.textContent=day[1];
+    const desc=document.createElement("p");
+    desc.textContent=day[2];
+    el.append(tag,title,desc);
+    container.appendChild(el);
+  });
 }
-load();renderProfile();renderDashboard();renderTraining();
+
+function saveSettings(){
+  data.level=document.getElementById("levelSelect").value;
+  saveData();
+  renderTraining();
+}
+
+/* --------------------------------
+   HISTORY
+--------------------------------- */
+function renderHistory(){
+  const list=document.getElementById("historyList");
+  list.innerHTML="";
+  if(data.runs.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Nog geen runs opgeslagen. Tijd om te beginnen!";
+    list.appendChild(empty);
+    return;
+  }
+
+  data.runs.forEach(run=>{
+    const item=document.createElement("div");
+    item.className="history-item";
+
+    const left=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=new Date(run.date).toLocaleDateString("nl-NL",{
+      day:"numeric",month:"long",year:"numeric"
+    });
+    const details=document.createElement("small");
+    details.textContent=formatTime(run.duration)+" · "+formatPace(run.duration/run.distance)+" min/km";
+    left.append(title,details);
+
+    const right=document.createElement("div");
+    right.style.textAlign="right";
+    const distance=document.createElement("strong");
+    distance.className="green";
+    distance.textContent=Number(run.distance).toFixed(2)+" km";
+    const del=document.createElement("button");
+    del.className="location-later";
+    del.textContent="Verwijderen";
+    del.onclick=()=>deleteRun(run.id);
+    right.append(distance,del);
+
+    item.append(left,right);
+    list.appendChild(item);
+  });
+}
+
+function deleteRun(id){
+  if(!confirm("Weet je zeker dat je deze run wilt verwijderen?"))return;
+  data.runs=data.runs.filter(r=>r.id!==id);
+  saveData();
+  renderHistory();
+  renderDashboard();
+}
+
+/* --------------------------------
+   PROFILE & SETTINGS
+--------------------------------- */
+function loadProfile(){
+  document.getElementById("nameInput").value=data.name||"";
+  document.getElementById("goalInput").value=data.goal||15;
+  document.getElementById("settingsLevel").value=data.level||"Beginner";
+  document.getElementById("levelSelect").value=data.level||"Beginner";
+}
+
+function saveProfile(){
+  const goal=Number(document.getElementById("goalInput").value);
+  if(!Number.isFinite(goal)||goal<1||goal>200){
+    document.getElementById("settingsNotice").textContent="Vul een weekdoel tussen 1 en 200 km in.";
+    return;
+  }
+  data.name=document.getElementById("nameInput").value.trim();
+  data.goal=goal;
+  data.level=document.getElementById("settingsLevel").value;
+  saveData();
+  loadProfile();
+  renderDashboard();
+  renderTraining();
+  document.getElementById("settingsNotice").textContent="Je instellingen zijn opgeslagen!";
+}
+
+function clearData(){
+  if(!confirm("Weet je zeker dat je al je PACEON-gegevens wilt verwijderen? Dit kan niet ongedaan worden gemaakt."))return;
+  data=defaultData();
+  saveData();
+  loadProfile();
+  renderDashboard();
+  renderHistory();
+  renderTraining();
+  document.getElementById("settingsNotice").textContent="Je gegevens zijn verwijderd.";
+}
+
+/* --------------------------------
+   STARTUP
+--------------------------------- */
+loadProfile();
+renderDashboard();
+renderHistory();
+renderTraining();
+initMap();
+
+// Toon bij de eerste start de PACEON-locatie-uitleg.
+// De gebruiker start zelf de toestemmingsaanvraag.
+if(!localStorage.getItem("paceon_location_intro_seen")){
+  document.getElementById("locationModal").style.display="flex";
+  localStorage.setItem("paceon_location_intro_seen","yes");
+}else{
+  document.getElementById("locationModal").style.display="none";
+}
 </script>
 </body>
 </html>
